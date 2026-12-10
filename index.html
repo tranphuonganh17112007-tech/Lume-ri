@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIÈRE — Học Tiếng Anh Nhập Vai &amp; Phòng Học Nhóm Voice</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0914;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .font-editorial { font-family: 'Fraunces', serif; }
+
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(251, 191, 36, 0.18), transparent 40%),
+        radial-gradient(circle at 75% 82%, rgba(45, 212, 191, 0.18), transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(129, 140, 248, 0.22), transparent 45%),
+        #0b0914;
+    }
+
+    .glass-box {
+      background: rgba(22, 19, 38, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.55);
+    }
+
+    .card-lift {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 20px 42px -12px rgba(244, 114, 182, 0.22);
+    }
+
+    .btn-sunset {
+      background: linear-gradient(135deg, #fb7185 0%, #f59e0b 52%, #fbbf24 100%);
+      color: #181024;
+      box-shadow: 0 10px 26px -6px rgba(245, 158, 11, 0.5);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-sunset:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-sunset:active { transform: scale(0.98); }
+
+    .btn-teal {
+      background: linear-gradient(135deg, #2dd4bf 0%, #38bdf8 100%);
+      color: #08121e;
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
+    }
+
+    .perspective { perspective: 1200px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+    @keyframes voicePulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+    .voice-ring { animation: voicePulse 1.4s infinite ease-in-out; }
+
+    @keyframes moodHappy {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1) rotate(-4deg); }
+      75% { transform: scale(1.1) rotate(4deg); }
+    }
+    @keyframes moodMad {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .anim-happy { animation: moodHappy 0.55s ease; }
+    .anim-mad { animation: moodMad 0.45s ease; }
+  </style>
+</head>
+<body class="flex flex-col">
+  <div class="ambient-canvas"></div>
+
+  <!-- HEADER & THANH ĐIỀU HƯỚNG (PHÒNG HỌC NHÓM ĐẶT Ở CUỐI CÙNG) -->
+  <header class="glass-box sticky top-0 z-30 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('path')">
+        <div class="w-10 h-10 rounded-2xl btn-sunset flex items-center justify-center font-editorial font-extrabold text-xl">L</div>
+        <div>
+          <span class="font-editorial font-extrabold text-xl tracking-tight text-white">Lumière</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/25">
+            Roleplay &amp; Study
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 text-xs font-bold">
+        <span id="plan-badge" class="px-3 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/10">FREE</span>
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+          <span>🔥</span> <span id="stat-streak">3 ngày liên tiếp</span>
+        </div>
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-500/15 text-teal-200 border border-teal-400/30">
+          <span>✨</span> <span id="stat-xp">120 XP</span>
+        </div>
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/30">
+          <span>❤️</span> <span id="stat-hearts">5</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 bg-black/30">
+      <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1.5 overflow-x-auto py-2.5 text-xs font-bold">
+        <button onclick="switchTab('path')" id="nav-path" class="nav-btn px-3.5 py-2 rounded-xl btn-sunset whitespace-nowrap">01. Lộ Trình 5 Chặng</button>
+        <button onclick="switchTab('flashcards')" id="nav-flashcards" class="nav-btn px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 whitespace-nowrap transition">02. Thẻ Từ 3D (10)</button>
+        <button onclick="switchTab('grammar')" id="nav-grammar" class="nav-btn px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 whitespace-nowrap transition">03. Ngữ Pháp (10)</button>
+        <button onclick="switchTab('sentence')" id="nav-sentence" class="nav-btn px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 whitespace-nowrap transition">04. Ghép Câu (10)</button>
+        <button onclick="switchTab('listening')" id="nav-listening" class="nav-btn px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 whitespace-nowrap transition">05. Luyện Nghe (10)</button>
+        <button onclick="switchTab('roleplay')" id="nav-roleplay" class="nav-btn px-3.5 py-2 rounded-xl text-amber-200 bg-amber-500/15 border border-amber-400/30 hover:bg-amber-500/25 whitespace-nowrap transition">06. Nhập Vai Nhân Vật</button>
+        <button onclick="switchTab('game')" id="nav-game" class="nav-btn px-3.5 py-2 rounded-xl text-teal-200 bg-teal-500/10 border border-teal-400/25 hover:bg-teal-500/20 whitespace-nowrap transition">07. Game Ghép Cặp</button>
+        <button onclick="switchTab('speaking')" id="nav-speaking" class="nav-btn px-3.5 py-2 rounded-xl text-amber-200 bg-amber-500/10 border border-amber-400/25 hover:bg-amber-500/20 whitespace-nowrap transition">08. Luyện Nói AI <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px]">PRO</span></button>
+        <button onclick="switchTab('leaderboard')" id="nav-leaderboard" class="nav-btn px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 whitespace-nowrap transition">09. Bảng Xếp Hạng</button>
+        <button onclick="switchTab('pricing')" id="nav-pricing" class="nav-btn px-3.5 py-2 rounded-xl text-rose-200 bg-rose-500/15 border border-rose-400/30 hover:bg-rose-500/25 whitespace-nowrap transition">👑 Plus / Pro</button>
+        <button onclick="switchTab('squad')" id="nav-squad" class="nav-btn px-3.5 py-2 rounded-xl text-violet-200 bg-violet-500/20 border border-violet-400/40 hover:bg-violet-500/30 whitespace-nowrap transition ml-auto">🎙️ Phòng Học Nhóm (Voice &amp; Chat)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-7 space-y-6">
+    <!-- BANNER MỤC TIÊU HẰNG NGÀY & RƯƠNG QUÀ -->
+    <div class="glass-box rounded-3xl p-5 sm:p-6 border border-amber-400/25 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">Mục tiêu hôm nay</span>
+          <span class="text-xs font-bold text-slate-300">Hoàn thành 5 hoạt động để mở Rương Quà (+50 XP)</span>
+        </div>
+        <h1 id="active-unit-title" class="font-editorial text-2xl sm:text-3xl font-extrabold text-white">Chặng 1: Giao tiếp &amp; Chào hỏi hằng ngày</h1>
+        <p id="active-unit-syllabus" class="text-xs sm:text-sm text-amber-200/90 font-medium"></p>
+      </div>
+
+      <div class="flex items-center gap-4 w-full lg:w-auto justify-between lg:justify-end bg-black/30 p-3.5 rounded-2xl border border-white/10">
+        <div>
+          <p class="text-[11px] text-slate-400 font-bold">Tiến độ phiên học</p>
+          <div class="flex items-center gap-2 mt-1">
+            <div class="w-32 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="daily-bar" class="h-full btn-sunset transition-all duration-300" style="width: 20%"></div>
+            </div>
+            <span id="daily-count" class="text-xs font-extrabold text-amber-300">1/5</span>
+          </div>
+        </div>
+        <button onclick="claimDailyChest()" id="chest-btn" class="px-4 py-2.5 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-200 text-xs font-extrabold hover:bg-amber-400/30 transition">
+          🎁 Mở Rương Quà
+        </button>
+      </div>
+    </div>
+
+    <!-- THANH CHỌN NHANH 5 CHẶNG -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="text-xs font-bold text-slate-400">Chọn chặng (mỗi chặng 1 bối cảnh &amp; nhân vật riêng):</span>
+      <div id="unit-quick-pills" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <!-- 01. LỘ TRÌNH 5 CHẶNG -->
+    <section id="tab-path" class="tab-content space-y-5">
+      <div id="units-container" class="space-y-5"></div>
+    </section>
+
+    <!-- 02. THẺ TỪ VỰNG 3D -->
+    <section id="tab-flashcards" class="tab-content hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-white">Từ vựng chuyên đề (10 từ)</h2>
+          <p class="text-xs text-slate-400">Chạm vào mặt thẻ để lật xem nghĩa tiếng Việt, từ loại và câu ví dụ giao tiếp</p>
+        </div>
+        <span id="fc-progress" class="px-3.5 py-1.5 rounded-xl bg-white/10 text-amber-300 text-xs font-extrabold">Thẻ 1 / 10</span>
+      </div>
+      <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+        <div id="fc-bar" class="h-full btn-sunset transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <div class="perspective w-full max-w-xl mx-auto h-72 cursor-pointer" onclick="flipCard()">
+        <div id="flashcard-inner" class="preserve-3d relative w-full h-full">
+          <div class="backface-hidden absolute inset-0 glass-box rounded-3xl flex flex-col items-center justify-center p-8 text-center border border-white/15">
+            <span id="fc-pos" class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 text-[11px] font-extrabold uppercase tracking-wider mb-3">Từ vựng</span>
+            <p id="fc-word" class="font-editorial text-4xl sm:text-5xl font-extrabold text-white">Hello</p>
+            <p id="fc-ipa" class="text-amber-300/90 font-semibold text-base mt-2">/həˈləʊ/</p>
+            <div class="flex gap-2.5 mt-5" onclick="event.stopPropagation()">
+              <button onclick="speakText(currentWord(), 1)" class="btn-teal px-4 py-2 rounded-xl text-xs font-extrabold">🔊 Phát âm chuẩn</button>
+              <button onclick="speakText(currentWord(), 0.65)" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">🐢 Đọc chậm</button>
+            </div>
+          </div>
+
+          <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-[#2a173b] via-[#1b1530] to-[#13293d] border border-amber-400/40 flex flex-col items-center justify-center p-8 text-center">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-300 mb-2">Nghĩa Tiếng Việt</span>
+            <p id="fc-meaning" class="text-2xl sm:text-3xl font-extrabold text-white">Xin chào</p>
+            <p id="fc-example" class="text-sm text-slate-200 italic mt-4 max-w-md">"Hello, how are you today?"</p>
+            <button onclick="event.stopPropagation(); speakText(currentExample(), 0.95)" class="mt-4 px-4 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">🔊 Nghe câu ví dụ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="prevCard()" class="px-5 py-2.5 rounded-xl glass-box hover:bg-white/10 text-slate-200 text-xs font-bold">← Thẻ trước</button>
+        <button onclick="markMastered()" class="px-5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 text-xs font-extrabold">✓ Đã thuộc (+15 XP)</button>
+        <button onclick="nextCard()" class="btn-sunset px-6 py-2.5 rounded-xl text-xs font-extrabold">Thẻ tiếp theo (+10 XP) →</button>
+      </div>
+      <div id="fc-dots" class="flex justify-center flex-wrap gap-2"></div>
+    </section>
+
+    <!-- 03. NGỮ PHÁP -->
+    <section id="tab-grammar" class="tab-content hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-white">Luyện Ngữ Pháp Trọng Tâm (10 câu)</h2>
+          <p id="gram-rule-banner" class="text-xs text-amber-300 font-semibold"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/30 text-xs font-extrabold">Combo x<span id="gram-combo">0</span></span>
+          <span id="gram-progress" class="px-3.5 py-1.5 rounded-xl bg-white/10 text-amber-300 text-xs font-extrabold">Câu 1 / 10</span>
+        </div>
+      </div>
+      <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+        <div id="gram-bar" class="h-full btn-sunset transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <div class="glass-box rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <p id="gram-q" class="text-lg sm:text-xl font-bold text-white leading-relaxed"></p>
+          <button onclick="useGrammarHint()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 text-xs font-bold whitespace-nowrap">💡 Gợi ý (Plus/Pro)</button>
+        </div>
+        <p id="gram-hint-box" class="hidden text-xs text-amber-200 bg-amber-500/10 border border-amber-400/30 p-3.5 rounded-xl"></p>
+        <div id="gram-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="gram-feedback" class="hidden p-4 rounded-2xl text-sm font-semibold"></div>
+        <div class="flex justify-between items-center pt-3 border-t border-white/10">
+          <button onclick="prevGrammar()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold">← Câu trước</button>
+          <button onclick="nextGrammar()" class="btn-sunset px-5 py-2 rounded-xl text-xs font-extrabold">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. GHÉP CÂU -->
+    <section id="tab-sentence" class="tab-content hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-white">Lắp Ráp Mẫu Câu Giao Tiếp (10 câu)</h2>
+          <p class="text-xs text-slate-400">Chạm từng từ để sắp xếp câu hoàn chỉnh</p>
+        </div>
+        <span id="sent-progress" class="px-3.5 py-1.5 rounded-xl bg-white/10 text-amber-300 text-xs font-extrabold">Câu 1 / 10</span>
+      </div>
+      <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+        <div id="sent-bar" class="h-full btn-teal transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <div class="glass-box rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Câu tiếng Việt cần diễn đạt</span>
+          <button onclick="useSentenceHint()" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 text-xs font-bold">💡 Gợi ý từ đầu</button>
+        </div>
+        <p id="sent-vi" class="text-xl sm:text-2xl font-extrabold text-amber-300"></p>
+        <div id="sent-answer" class="min-h-[64px] p-3.5 rounded-2xl bg-black/40 border border-dashed border-white/20 flex flex-wrap gap-2"></div>
+        <div id="sent-pool" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap gap-3 pt-3 border-t border-white/10">
+          <button onclick="checkSentence()" class="btn-teal px-5 py-2.5 rounded-xl text-xs font-extrabold">Kiểm tra (+20 XP)</button>
+          <button onclick="renderSentence()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold">Làm lại</button>
+          <button onclick="nextSentence()" class="btn-sunset px-5 py-2.5 rounded-xl text-xs font-extrabold ml-auto">Câu tiếp theo →</button>
+        </div>
+        <p id="sent-msg" class="text-sm font-bold"></p>
+      </div>
+    </section>
+
+    <!-- 05. LUYỆN NGHE -->
+    <section id="tab-listening" class="tab-content hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-white">Luyện Nghe Phản Xạ (10 câu)</h2>
+          <p class="text-xs text-slate-400">Nghe phát âm chuẩn hoặc đọc chậm và chọn câu chính xác</p>
+        </div>
+        <span id="listen-progress" class="px-3.5 py-1.5 rounded-xl bg-white/10 text-amber-300 text-xs font-extrabold">Câu 1 / 10</span>
+      </div>
+      <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+        <div id="listen-bar" class="h-full btn-sunset transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <div class="glass-box rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+          <p class="text-sm text-slate-300 font-medium">Bấm nút nghe để phát âm câu hội thoại:</p>
+          <div class="flex gap-2.5">
+            <button onclick="playListening(1)" class="btn-sunset px-4 py-2.5 rounded-xl text-xs font-extrabold">🔊 Nghe chuẩn</button>
+            <button onclick="playListening(0.65)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">🐢 Đọc chậm</button>
+          </div>
+        </div>
+        <div id="listen-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div class="flex items-center justify-between pt-2">
+          <p id="listen-msg" class="text-sm font-bold"></p>
+          <button onclick="nextListening()" class="btn-sunset px-5 py-2 rounded-xl text-xs font-extrabold">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. NHẬP VAI NHÂN VẬT THEO TỪNG CHẶNG (CHỌN ĐÚNG VUI VẺ - CHỌN SAI THÁI ĐỘ KHÔNG TỐT) -->
+    <section id="tab-roleplay" class="tab-content hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Tương tác cảm xúc nhân vật</span>
+          <h2 class="font-editorial text-2xl font-bold text-white">Nhập Vai Theo Từng Chặng</h2>
+        </div>
+        <span id="rp-progress" class="px-3.5 py-1.5 rounded-xl bg-white/10 text-amber-300 text-xs font-extrabold">Tình huống 1 / 3</span>
+      </div>
+
+      <div class="glass-box rounded-3xl p-6 sm:p-8 border border-amber-400/25 space-y-6">
+        <!-- BỐI CẢNH & NHÂN VẬT -->
+        <div class="flex flex-col sm:flex-row items-center gap-5 pb-5 border-b border-white/10">
+          <div id="rp-avatar-box" class="w-24 h-24 rounded-3xl bg-gradient-to-br from-white/15 to-white/5 border border-white/20 flex flex-col items-center justify-center shrink-0 select-none">
+            <span id="rp-face" class="text-4xl">😊</span>
+            <span id="rp-mood-tag" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mt-1">Đang chờ</span>
+          </div>
+
+          <div class="space-y-1.5 text-center sm:text-left flex-1">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <span id="rp-scene-badge" class="px-3 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30 text-[11px] font-extrabold"></span>
+              <span id="rp-char-name" class="text-sm font-extrabold text-white"></span>
+            </div>
+            <p id="rp-prompt" class="text-base sm:text-lg font-bold text-amber-200 leading-relaxed"></p>
+            <p id="rp-dialogue" class="text-sm text-slate-200 bg-black/35 px-4 py-2.5 rounded-2xl border border-white/10 italic"></p>
+          </div>
+        </div>
+
+        <!-- CÁC LỰA CHỌN HÀNH ĐỘNG / CÂU TRẢ LỜI -->
+        <div id="rp-choices" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+
+        <!-- PHẢN HỒI THÁI ĐỘ NHÂN VẬT -->
+        <div id="rp-reaction-box" class="hidden p-4 rounded-2xl border text-sm font-bold leading-relaxed"></div>
+
+        <div class="flex justify-between items-center pt-3 border-t border-white/10">
+          <button onclick="prevRoleplay()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold">← Tình huống trước</button>
+          <button onclick="nextRoleplay()" class="btn-sunset px-5 py-2 rounded-xl text-xs font-extrabold">Tình huống tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. MINI GAME -->
+    <section id="tab-game" class="tab-content hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-white">Mini Game: Ghép Cặp Từ Tốc Độ</h2>
+          <p class="text-xs text-slate-400">Nối đúng 10 cặp từ Anh – Việt của chặng này trong 90 giây (+50 XP)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3.5 py-2 rounded-xl bg-teal-500/15 text-teal-200 border border-teal-400/30 text-xs font-bold">Đã ghép: <span id="game-matched">0</span>/10</span>
+          <span class="px-3.5 py-2 rounded-xl bg-rose-500/15 text-rose-200 border border-rose-400/30 text-xs font-bold">⏱️ <span id="game-timer">90</span>s</span>
+          <button onclick="startGame()" class="btn-sunset px-4 py-2 rounded-xl text-xs font-extrabold">Chơi mới</button>
+        </div>
+      </div>
+      <div id="game-board" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      <p id="game-status" class="text-center font-extrabold text-base text-teal-300"></p>
+    </section>
+
+    <!-- 08. LUYỆN NÓI AI (PRO VIP) -->
+    <section id="tab-speaking" class="tab-content hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <h2 class="font-editorial text-2xl font-bold text-white">Phòng Luyện Phát Âm AI (Pro VIP)</h2>
+        <span id="speak-progress" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-200 text-xs font-extrabold">Mẫu 1 / 10</span>
+      </div>
+
+      <div id="speaking-lock-banner" class="hidden glass-box rounded-3xl p-8 text-center space-y-4 border border-amber-400/40">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold uppercase">Pro VIP Feature</span>
+        <h3 class="font-editorial text-2xl font-bold text-white">Mở khóa 50 mẫu luyện nói AI &amp; nhân đôi XP</h3>
+        <p class="text-sm text-slate-300 max-w-lg mx-auto">Nâng cấp gói Pro để chấm phát âm trực tiếp qua micro và nhận x2 điểm XP cho mọi hoạt động.</p>
+        <button onclick="switchTab('pricing')" class="btn-sunset px-6 py-2.5 rounded-xl text-xs font-extrabold">Nâng cấp Pro ngay</button>
+      </div>
+
+      <div id="speaking-content" class="glass-box rounded-3xl p-8 text-center space-y-5">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Nghe mẫu và bấm Micro để đọc to câu sau</p>
+        <p id="speak-target" class="font-editorial text-2xl sm:text-3xl font-extrabold text-white"></p>
+        <p id="speak-vi" class="text-sm font-semibold text-amber-300"></p>
+        <div class="flex justify-center gap-3 pt-2">
+          <button onclick="speakText(document.getElementById('speak-target').textContent, 1)" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">🔊 Nghe mẫu</button>
+          <button onclick="startSpeechCheck()" class="btn-sunset px-6 py-2.5 rounded-xl text-xs font-extrabold">🎙️ Bấm để nói (+25 XP)</button>
+        </div>
+        <p id="speak-result" class="text-sm font-bold text-teal-300"></p>
+        <div class="pt-3 border-t border-white/10">
+          <button onclick="nextSpeaking()" class="btn-teal px-5 py-2 rounded-xl text-xs font-extrabold">Mẫu câu tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. BẢNG XẾP HẠNG -->
+    <section id="tab-leaderboard" class="tab-content hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-editorial text-2xl font-bold text-white">Bảng Xếp Hạng Học Viên</h2>
+        <span class="text-xs text-slate-400">Cập nhật theo tổng XP tích lũy</span>
+      </div>
+      <div id="leaderboard-list" class="glass-box rounded-3xl divide-y divide-white/10 overflow-hidden"></div>
+    </section>
+
+    <!-- 10. GÓI PLUS / PRO & THANH TOÁN VIETQR -->
+    <section id="tab-pricing" class="tab-content hidden space-y-7">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-300">Gói Thành Viên &amp; VietQR</span>
+        <h2 class="font-editorial text-3xl font-extrabold text-white mt-1">Nâng cấp trải nghiệm học không giới hạn</h2>
+        <p class="text-sm text-slate-300 mt-1">Miễn phí học Chặng 1–3; gói Plus mở trọn 5 chặng + vô hạn tim + gợi ý; gói Pro mở thêm Luyện nói AI + x2 XP.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-box rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Cơ bản</span>
+            <h3 class="text-xl font-bold text-white mt-1">Miễn Phí</h3>
+            <p class="text-3xl font-extrabold text-white my-4">0đ <span class="text-xs font-normal text-slate-400">/ mãi mãi</span></p>
+            <ul class="space-y-2.5 text-xs text-slate-300 border-t border-white/10 pt-4">
+              <li>• Học Chặng 1, 2, 3 (150 mục học)</li>
+              <li>• Nhập Vai Nhân Vật &amp; Phòng Học Nhóm</li>
+              <li>• Giới hạn 5 lượt tim</li>
+              <li class="text-slate-500">• Khóa Chặng 4 &amp; Chặng 5</li>
+            </ul>
+          </div>
+          <button onclick="switchTab('path')" class="mt-6 w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold">Đang sử dụng</button>
+        </div>
+
+        <div class="glass-box rounded-3xl p-6 border-2 border-teal-400/70 flex flex-col justify-between relative">
+          <span class="absolute -top-3 right-5 bg-teal-400 text-slate-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase">Phổ biến</span>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Plus</span>
+            <h3 class="text-xl font-bold text-white mt-1">Gói Plus</h3>
+            <p class="text-3xl font-extrabold text-white my-4">49.000đ <span class="text-xs font-normal text-slate-400">/ tháng</span></p>
+            <ul class="space-y-2.5 text-xs text-slate-200 border-t border-white/10 pt-4">
+              <li>• Mở khóa đủ 5 Chặng (250 mục)</li>
+              <li>• Vô hạn Tim (❤️ ∞)</li>
+              <li>• Mở nút 💡 Gợi ý ngữ pháp &amp; ghép câu</li>
+              <li>• Huy hiệu PLUS trên bảng xếp hạng</li>
+            </ul>
+          </div>
+          <button onclick="openQRModal('PLUS', 49000)" class="btn-teal mt-6 w-full py-2.5 rounded-xl text-xs font-extrabold">Thanh toán QR — Plus</button>
+        </div>
+
+        <div class="rounded-3xl p-6 bg-gradient-to-b from-amber-500/20 via-[#1b1530] to-[#0f0c1d] border border-amber-400/50 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">VIP Toàn Diện</span>
+            <h3 class="text-xl font-bold text-white mt-1">Gói Pro VIP</h3>
+            <p class="text-3xl font-extrabold text-white my-4">99.000đ <span class="text-xs font-normal text-slate-400">/ tháng</span></p>
+            <ul class="space-y-2.5 text-xs text-slate-200 border-t border-white/10 pt-4">
+              <li>• Mọi quyền lợi của gói Plus</li>
+              <li>• Mở khóa 🎙️ Phòng Luyện Nói AI</li>
+              <li>• Nhân đôi điểm XP (x2 XP) mọi bài</li>
+              <li>• Huy hiệu PRO VIP nổi bật</li>
+            </ul>
+          </div>
+          <button onclick="openQRModal('PRO', 99000)" class="btn-sunset mt-6 w-full py-2.5 rounded-xl text-xs font-extrabold">Thanh toán QR — Pro VIP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. PHÒNG HỌC NHÓM BẠN (ĐẶT Ở CUỐI CÙNG — CÓ CẢ VOICE & CHAT) -->
+    <section id="tab-squad" class="tab-content hidden space-y-6">
+      <div class="glass-box rounded-3xl p-6 border border-violet-400/35 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-violet-300">Voice &amp; Chat Study Lounge</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Phòng Học Nhóm Bạn</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Bật Mic nói chuyện trực tiếp cùng nhóm, chat trao đổi bài tập và bấm đồng hồ học chung.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 bg-black/40 px-4 py-2.5 rounded-2xl border border-white/10">
+          <span class="text-xs text-slate-400">Mã phòng:</span>
+          <strong id="squad-room-code" class="text-sm text-amber-300 font-extrabold">NHOM-K66</strong>
+          <button onclick="copyRoomCode()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold">Copy</button>
+          <button onclick="changeRoomCode()" class="px-2.5 py-1 rounded-lg bg-violet-500/25 hover:bg-violet-500/40 text-violet-200 text-[11px] font-bold">Đổi mã</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-6">
+          <div class="glass-box rounded-3xl p-6 border border-teal-400/30 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div id="voice-status-dot" class="w-3.5 h-3.5 rounded-full bg-slate-500"></div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">🎙️ Kênh Thoại Nhóm (Voice Room)</h3>
+                  <p id="voice-status-text" class="text-xs text-slate-400">Mic đang tắt — Bấm bật Mic để nói chuyện &amp; đo sóng giọng trực tiếp</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleVoiceMic()" id="voice-mic-btn" class="btn-teal px-4 py-2.5 rounded-xl text-xs font-extrabold">🎙️ Bật Mic Nói</button>
+                <button onclick="toggleSpeakerMute()" id="voice-speaker-btn" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">🔊 Loa: Bật</button>
+              </div>
+            </div>
+
+            <div class="bg-black/40 rounded-2xl p-4 border border-white/10 space-y-2">
+              <div class="flex justify-between text-[11px] font-bold text-slate-400">
+                <span>Tín hiệu giọng nói của bạn</span>
+                <span id="mic-level-label">0%</span>
+              </div>
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div id="mic-level-bar" class="h-full bg-gradient-to-r from-teal-400 via-amber-400 to-rose-400 transition-all duration-75" style="width: 4%"></div>
+              </div>
+            </div>
+
+            <div id="voice-seats-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div class="glass-box rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Pomodoro Nhóm</span>
+              <h3 class="text-base font-bold text-white">Học tập trung 25 phút cùng nhau (+30 XP)</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="pomo-display" class="font-editorial text-3xl font-extrabold text-amber-300 tabular-nums">25:00</span>
+              <button onclick="togglePomodoro()" id="pomo-btn" class="btn-sunset px-4 py-2 rounded-xl text-xs font-extrabold">▶ Bắt đầu</button>
+              <button onclick="resetPomodoro()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="glass-box rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">Thành viên trong phòng (<span id="squad-count">4</span>)</h3>
+              <span class="text-xs font-bold text-amber-300">Tổng XP nhóm: <span id="squad-total-xp">1240</span> XP</span>
+            </div>
+            <div class="flex gap-2">
+              <input id="new-member-name" type="text" placeholder="Nhập tên bạn muốn mời vào phòng..." class="flex-1 px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+              <button onclick="addSquadMember()" class="btn-sunset px-4 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap">+ Thêm bạn</button>
+            </div>
+            <div id="squad-members-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div class="glass-box rounded-3xl p-5 flex flex-col justify-between h-[560px] border border-violet-400/25">
+          <div class="border-b border-white/10 pb-3 flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white">💬 Chat Nhóm Học Tập</h3>
+              <p class="text-[11px] text-slate-400">Nhắn tin trao đổi &amp; gửi biểu tượng cổ vũ</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">● Online</span>
+          </div>
+
+          <div id="squad-chat-box" class="flex-1 overflow-y-auto py-3 space-y-2.5 text-xs"></div>
+
+          <div class="space-y-2 pt-2 border-t border-white/10">
+            <div class="flex gap-1.5 flex-wrap">
+              <button type="button" onclick="quickChat('Cố lên cả nhóm ơi! 🔥')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px]">🔥 Cố lên!</button>
+              <button type="button" onclick="quickChat('Vào đua ghép cặp từ nào 🎮')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px]">🎮 Đua game</button>
+              <button type="button" onclick="quickChat('Bật mic luyện nói tiếng Anh đi! 🎙️')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px]">🎙️ Luyện nói</button>
+            </div>
+            <form onsubmit="sendSquadMessage(event)" class="flex gap-2">
+              <input id="squad-chat-input" type="text" placeholder="Nhập tin nhắn cho nhóm..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+              <button type="submit" class="btn-sunset px-4 py-2.5 rounded-xl text-xs font-extrabold">Gửi</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL VIETQR -->
+  <div id="qr-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass-box rounded-3xl max-w-md w-full p-6 space-y-4 border border-amber-400/35 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-white/10 pb-3">
+        <h3 id="qr-title" class="text-lg font-bold text-white">Thanh toán Gói PLUS</h3>
+        <button onclick="closeQRModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-300 text-center">Quét mã VietQR bằng app Ngân hàng để tự điền số tiền và nội dung</p>
+      <div class="bg-white p-3.5 rounded-2xl flex justify-center">
+        <img id="vietqr-img" src="" alt="Mã VietQR Thanh Toán" class="w-56 h-56 object-contain" />
+      </div>
+      <div class="bg-black/40 p-3.5 rounded-2xl text-xs space-y-2 border border-white/10">
+        <div class="flex justify-between"><span class="text-slate-400">Ngân hàng:</span><span class="text-white font-bold">MB Bank</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Chủ tài khoản:</span><span class="text-white font-bold">HOANG THI HAI YEN</span></div>
+        <div class="flex justify-between items-center"><span class="text-slate-400">Số tài khoản:</span><span class="text-amber-300 font-bold">0563710119 <button onclick="copyText('0563710119')" class="ml-1.5 px-2 py-0.5 rounded bg-amber-400/20 text-amber-200 text-[11px]">Copy</button></span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Số tiền:</span><span id="qr-amount" class="text-rose-400 font-bold">49.000đ</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Nội dung CK:</span><span id="qr-memo" class="text-teal-300 font-bold">LUMIERE PLUS</span></div>
+      </div>
+      <button onclick="confirmPayment()" class="btn-sunset w-full py-3 rounded-xl text-xs font-extrabold">
+        ✅ Xác nhận đã chuyển khoản &amp; Kích hoạt ngay
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const BANK_INFO = { bankId: 'MB', accountNo: '0563710119', accountName: 'HOANG THI HAI YEN' };
+
+    function playTone(type = 'good') {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'good') {
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.09);
+        } else {
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(165, ctx.currentTime + 0.11);
+        }
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    // DỮ LIỆU NHẬP VAI RIÊNG CHO TỪNG CHẶNG (CHỌN ĐÚNG VUI VẺ - CHỌN SAI THÁI ĐỘ KHÔNG TỐT)
+    const ROLEPLAY_BY_UNIT = {
+      1: {
+        scene: 'Bối cảnh Chặng 1: Quán Café Buổi Sáng',
+        character: 'Clara (Nhân viên pha chế)',
+        neutralFace: '😊', happyFace: '😄', madFace: '😒',
+        scenarios: [
+          {
+            prompt: 'Buổi sáng đầu tuần, Clara mỉm cười chào bạn khi bạn bước vào quán.',
+            dialogue: '"Good morning! How are you doing today?"',
+            choices: [
+              { text: '"Good morning, Clara! I am doing great, thank you!"', correct: true, reply: 'Clara cười rạng rỡ: "Aw, I love your energy! Have a wonderful morning!" (+20 XP)' },
+              { text: '"Whatever. Just give me coffee fast."', correct: false, reply: 'Clara cau mày tỏ thái độ không vui: "Whoa... that is pretty rude. A simple greeting is nice!"' },
+              { text: '"Good night! See you yesterday."', correct: false, reply: 'Clara nhíu mày khó hiểu: "Good night in the morning?! Are you awake yet?"' }
+            ]
+          },
+          {
+            prompt: 'Clara hỏi bạn muốn gọi đồ uống gì cho buổi sáng.',
+            dialogue: '"What would you like to drink this morning?"',
+            choices: [
+              { text: '"I would like a hot cup of tea, please."', correct: true, reply: 'Clara tươi cười gật đầu: "Coming right up! Hot tea is super cozy." (+20 XP)' },
+              { text: '"I eat my umbrella every day."', correct: false, reply: 'Clara lắc đầu nhăn mặt: "Uh... we serve drinks here, not umbrellas!"' },
+              { text: '"No! I hate talking to you!"', correct: false, reply: 'Clara phồng má tỏ thái độ bực dọc: "Hey! I am just trying to help you!"' }
+            ]
+          },
+          {
+            prompt: 'Trước khi rời quán, Clara vẫy tay chào tạm biệt bạn.',
+            dialogue: '"Have a great day ahead! See you soon!"',
+            choices: [
+              { text: '"Thank you so much! See you tomorrow!"', correct: true, reply: 'Clara mỉm cười vui vẻ: "See you tomorrow! Take care!" (+20 XP)' },
+              { text: '"I am never coming back to this boring place!"', correct: false, reply: 'Clara nhăn mặt khó chịu: "Fine! Have it your way then!"' },
+              { text: '"My name is five."', correct: false, reply: 'Clara cau mày: "Five? That does not even answer my goodbye!"' }
+            ]
+          }
+        ]
+      },
+      2: {
+        scene: 'Bối cảnh Chặng 2: Phòng Họp Dự Án & Thư Viện',
+        character: 'Mr. Ethan (Trưởng nhóm dự án)',
+        neutralFace: '🧐', happyFace: '🤩', madFace: '😠',
+        scenarios: [
+          {
+            prompt: 'Mr. Ethan kiểm tra tiến độ báo cáo nhóm trước hạn chót.',
+            dialogue: '"Have you finished the accounting report before the deadline?"',
+            choices: [
+              { text: '"Yes, I have finished it and double-checked the numbers."', correct: true, reply: 'Mr. Ethan gật gù vui mừng: "Awesome work! That saves our whole team!" (+20 XP)' },
+              { text: '"I ignored the deadline because I felt sleepy."', correct: false, reply: 'Mr. Ethan cau mày nghiêm nghị: "Ignoring a deadline is not acceptable on this team!"' },
+              { text: '"The report went on vacation to the moon."', correct: false, reply: 'Mr. Ethan nhíu mày bực bội: "Stop joking around and give me a real update!"' }
+            ]
+          },
+          {
+            prompt: 'Trong buổi họp nhóm, Mr. Ethan hỏi ý kiến về lịch học và làm việc.',
+            dialogue: '"Can we meet at the library at 2 PM to review our slides?"',
+            choices: [
+              { text: '"Sure! I will bring my notes to the library at 2 PM."', correct: true, reply: 'Mr. Ethan cười hài lòng: "Great! See you at the library at 2 PM." (+20 XP)' },
+              { text: '"No way, working together is a waste of time."', correct: false, reply: 'Mr. Ethan lắc đầu tỏ thái độ không hài lòng: "Teamwork is essential here. Please reconsider your attitude."' },
+              { text: '"I study elephants in the kitchen."', correct: false, reply: 'Mr. Ethan nhăn mặt: "That makes zero sense in a project meeting!"' }
+            ]
+          },
+          {
+            prompt: 'Sau khi hoàn thành bài thuyết trình, Mr. Ethan nhận xét.',
+            dialogue: '"Your presentation was clear and well-prepared today."',
+            choices: [
+              { text: '"Thank you, Mr. Ethan! I practiced hard for this."', correct: true, reply: 'Mr. Ethan cười tươi khen ngợi: "Your hard work really paid off. Keep it up!" (+20 XP)' },
+              { text: '"Whatever, I didn’t even care about it."', correct: false, reply: 'Mr. Ethan cau mày: "That attitude is disappointing after all the team’s effort."' },
+              { text: '"Yesterday I was a banana."', correct: false, reply: 'Mr. Ethan thở dài nhăn mặt: "Please stay focused on our work!"' }
+            ]
+          }
+        ]
+      },
+      3: {
+        scene: 'Bối cảnh Chặng 3: Nhà Ga & Điểm Du Lịch',
+        character: 'Lucas (Hướng dẫn viên du lịch)',
+        neutralFace: '🧳', happyFace: '😁', madFace: '😤',
+        scenarios: [
+          {
+            prompt: 'Tại quầy soát vé, Lucas hỏi giấy tờ tùy thân trước khi lên tàu.',
+            dialogue: '"May I see your passport and train ticket, please?"',
+            choices: [
+              { text: '"Here is my passport and my round-trip ticket."', correct: true, reply: 'Lucas mỉm cười thân thiện: "Everything looks good! Enjoy your trip!" (+20 XP)' },
+              { text: '"I threw my passport in the trash can!"', correct: false, reply: 'Lucas trợn mắt cau mày: "Are you serious?! You cannot travel without a passport!"' },
+              { text: '"My luggage is a giant dinosaur."', correct: false, reply: 'Lucas nhăn mặt bực bội: "Please answer properly so we don’t miss the train!"' }
+            ]
+          },
+          {
+            prompt: 'Đoàn đang đi tham quan phố cổ, Lucas hỏi cách di chuyển.',
+            dialogue: '"Do you want to go sightseeing on foot or check the map first?"',
+            choices: [
+              { text: '"Let’s check the map first, then go sightseeing on foot."', correct: true, reply: 'Lucas cười hào hứng: "Smart plan! The old town is amazing on foot." (+20 XP)' },
+              { text: '"Just walk blindly into traffic!"', correct: false, reply: 'Lucas cau mày cảnh báo: "That is dangerous! Never do that!"' },
+              { text: '"I want to book a hotel inside a volcano."', correct: false, reply: 'Lucas lắc đầu tỏ thái độ bực dọc: "Come on, let’s stick to real travel plans!"' }
+            ]
+          },
+          {
+            prompt: 'Cuối chuyến đi, Lucas hỏi bạn cảm thấy hành trình thế nào.',
+            dialogue: '"How was your adventure in our city?"',
+            choices: [
+              { text: '"It was an unforgettable adventure! Thank you!"', correct: true, reply: 'Lucas cười rạng rỡ: "I’m so glad you loved it! Safe travels home!" (+20 XP)' },
+              { text: '"Terrible! The whole trip was a total disaster!"', correct: false, reply: 'Lucas nhíu mày tỏ thái độ không vui: "Sorry you felt that way, though you didn’t cooperate much!"' },
+              { text: '"I ate my ticket for breakfast."', correct: false, reply: 'Lucas nhăn mặt: "Seriously?!"' }
+            ]
+          }
+        ]
+      },
+      4: {
+        scene: 'Bối cảnh Chặng 4: Tiệm Bánh, Kem & Món Ăn (Plus/Pro)',
+        character: 'Chef Maya (Đầu bếp & Chủ tiệm bánh)',
+        neutralFace: '🧁', happyFace: '😍', madFace: '😡',
+        scenarios: [
+          {
+            prompt: 'Chef Maya vừa nướng xong mẻ bánh ngọt và kem tươi mới ra lò.',
+            dialogue: '"Fresh strawberry cakes and ice cream just came out! What would you like?"',
+            choices: [
+              { text: '"The strawberry cake looks delicious! May I also have a scoop of ice cream?"', correct: true, reply: 'Chef Maya cười tươi thích thú: "You have great taste! Fresh berries make it extra yummy!" (+20 XP)' },
+              { text: '"Ew, your cakes look like burned bricks!"', correct: false, reply: 'Chef Maya cau mày giận dỗi: "Excuse me?! I spent hours baking these fresh for you!"' },
+              { text: '"Give me five plates of shoes and a soup of nails!"', correct: false, reply: 'Chef Maya nhăn mặt bực bội: "That’s not food! Please order from the menu!"' }
+            ]
+          },
+          {
+            prompt: 'Bạn hỏi giá ưu đãi và cách thanh toán tại quầy thu ngân.',
+            dialogue: '"Would you like to check the discount and pay by QR code?"',
+            choices: [
+              { text: '"Yes, please! Can I scan the QR code and keep the receipt?"', correct: true, reply: 'Chef Maya mỉm cười vui vẻ: "Of course! Here is your receipt and QR code." (+20 XP)' },
+              { text: '"I’m not paying! Make me pay with invisible money!"', correct: false, reply: 'Chef Maya tỏ thái độ không hài lòng: "Hey! Every dish takes real ingredients and effort!"' },
+              { text: '"I want to pay with a singing potato."', correct: false, reply: 'Chef Maya nhăn mặt lắc đầu: "No singing potatoes at the cashier, please!"' }
+            ]
+          },
+          {
+            prompt: 'Sau khi nếm thử món ăn và kem, Chef Maya hỏi ý kiến bạn.',
+            dialogue: '"How do the food and ice cream taste to you?"',
+            choices: [
+              { text: '"The food is delicious and very affordable. Thank you, Chef!"', correct: true, reply: 'Chef Maya reo lên vui sướng: "Yay! Hearing that makes my whole day!" (+20 XP)' },
+              { text: '"Disgusting! I’m dumping it on the floor!"', correct: false, reply: 'Chef Maya cau mày giận dữ: "Do NOT waste food like that in my kitchen!"' },
+              { text: '"The ice cream tastes like a loud bicycle."', correct: false, reply: 'Chef Maya nhíu mày khó hiểu: "A loud bicycle?! What are you talking about?"' }
+            ]
+          }
+        ]
+      },
+      5: {
+        scene: 'Bối cảnh Chặng 5: Không Khí Trong Lành & Dọn Rác Bảo Vệ Môi Trường (Plus/Pro)',
+        character: 'Ranger Leo (Tình nguyện viên môi trường)',
+        neutralFace: '🌿', happyFace: '🥳', madFace: '🤬',
+        scenarios: [
+          {
+            prompt: 'Ngoài công viên có nhiều rác rơi vãi; Ranger Leo đưa bạn cây chổi và túi rác.',
+            dialogue: '"There is litter on the path. How should we clean up and keep the air fresh?"',
+            choices: [
+              { text: '"Let’s sweep the trash and put trash in the bin right away!"', correct: true, reply: 'Ranger Leo cười rạng rỡ khen ngợi: "Yes! Sweep the trash and put trash in the bin—our park looks so clean!" (+20 XP)' },
+              { text: '"Throw all the trash into the river and burn plastic for fresh air!"', correct: false, reply: 'Ranger Leo cau mày tỏ thái độ không tốt: "NO WAY! Burning plastic pollutes the air and littering ruins nature!"' },
+              { text: '"Leave the garbage everywhere and dance on the trash cans!"', correct: false, reply: 'Ranger Leo nhăn mặt bực bội: "That is completely irresponsible! We must protect the environment!"' }
+            ]
+          },
+          {
+            prompt: 'Ranger Leo chỉ vào khu vực nhiều khói bụi và vỏ chai nhựa.',
+            dialogue: '"How can we keep the air clean and the ground tidy today?"',
+            choices: [
+              { text: '"Pick up litter, put trash in the bin, and plant more green trees."', correct: true, reply: 'Ranger Leo vui mừng vỗ tay: "Spot on! Clean air and tidy streets start with actions like yours!" (+20 XP)' },
+              { text: '"Dump more trash on the grass and blow smoke in everyone’s face!"', correct: false, reply: 'Ranger Leo tỏ thái độ giận dữ: "Stop right there! Polluting the air is harmful to everyone!"' },
+              { text: '"Sweep the trash onto my shoes and walk away!"', correct: false, reply: 'Ranger Leo nhăn mặt khó chịu: "Hey! That’s not how you sweep trash!"' }
+            ]
+          },
+          {
+            prompt: 'Sau khi dọn dẹp xong, không khí mát mẻ và sạch sẽ hơn hẳn.',
+            dialogue: '"Look how clean and fresh the air feels now! What do you say?"',
+            choices: [
+              { text: '"Fresh air feels amazing! Always put trash in the bin!"', correct: true, reply: 'Ranger Leo cười tươi rạng rỡ: "True eco-hero! Thank you for keeping the air fresh!" (+20 XP)' },
+              { text: '"Let’s bring a truck of garbage and dump it right here!"', correct: false, reply: 'Ranger Leo cau mày bực bội: "Are you trying to undo all our hard work?!"' },
+              { text: '"I breathe Wi-Fi and eat clouds."', correct: false, reply: 'Ranger Leo nhăn mặt: "Stay on topic—keep the air clean!"' }
+            ]
+          }
+        ]
+      }
+    };
+
+    // KHO DỮ LIỆU 5 CHẶNG
+    const UNITS = [
+      {
+        id: 1,
+        title: 'Chặng 1: Giao tiếp & Chào hỏi hằng ngày',
+        syllabus: 'Nội dung: Thì hiện tại đơn (to-be & động từ thường), từ vựng chào hỏi, giới thiệu bản thân & nhập vai quán café.',
+        grammarFocus: 'Chuyên đề: Động từ To-be (am/is/are), trợ động từ Do/Does & tính từ sở hữu',
+        vocabPreview: ['Hello (Xin chào)', 'Family (Gia đình)', 'Student (Sinh viên)', 'Welcome (Chào đón)'],
+        free: true,
+        vocab: [
+          ['Hello', '/həˈləʊ/', 'Xin chào', 'Hello, how are you today?', 'Thán từ'],
+          ['Thank you', '/ˈθæŋk juː/', 'Cảm ơn bạn', 'Thank you very much for your help.', 'Cụm giao tiếp'],
+          ['Morning', '/ˈmɔː.nɪŋ/', 'Buổi sáng', 'Good morning, everyone!', 'Danh từ'],
+          ['Friend', '/frend/', 'Bạn bè', 'She is my best friend at university.', 'Danh từ'],
+          ['Family', '/ˈfæm.əl.i/', 'Gia đình', 'I love spending time with my family.', 'Danh từ'],
+          ['Happy', '/ˈhæp.i/', 'Vui vẻ, hạnh phúc', 'They look very happy together.', 'Tính từ'],
+          ['Student', '/ˈstjuː.dənt/', 'Sinh viên, học sinh', 'I am a second-year university student.', 'Danh từ'],
+          ['Teacher', '/ˈtiː.tʃər/', 'Giáo viên', 'Our English teacher is very kind.', 'Danh từ'],
+          ['Name', '/neɪm/', 'Tên gọi', 'My name is Hai Yen.', 'Danh từ'],
+          ['Welcome', '/ˈwel.kəm/', 'Chào đón', 'Welcome to our English class!', 'Động từ / Tính từ']
+        ],
+        grammar: [
+          ['She _____ a university student.', ['is', 'are', 'am', 'be'], 0, 'Ngôi thứ 3 số ít (She) đi với động từ to-be "is".'],
+          ['They _____ from Nghe An province.', ['is', 'are', 'am', 'was'], 1, 'Chủ ngữ số nhiều (They) đi với "are".'],
+          ['I _____ English every evening.', ['study', 'studies', 'studying', 'studied'], 0, 'Hiện tại đơn với "I" dùng động từ nguyên mẫu.'],
+          ['He _____ to school by motorbike.', ['go', 'goes', 'going', 'gone'], 1, 'Động từ kết thúc bằng "o" thêm "-es" với "He".'],
+          ['_____ is your phone number?', ['Who', 'What', 'Where', 'When'], 1, 'Dùng "What" để hỏi thông tin số điện thoại.'],
+          ['We _____ very happy today.', ['am', 'is', 'are', 'be'], 2, 'Chủ ngữ "We" đi với "are".'],
+          ['My brother _____ a stable job.', ['have', 'has', 'having', 'had'], 1, 'Chủ ngữ số ít (My brother) dùng "has".'],
+          ['_____ you like learning languages?', ['Does', 'Do', 'Are', 'Is'], 1, 'Câu hỏi hiện tại đơn với "you" dùng trợ động từ "Do".'],
+          ['This is _____ new notebook.', ['I', 'me', 'my', 'mine'], 2, 'Tính từ sở hữu đứng trước danh từ là "my".'],
+          ['Nice _____ meet you!', ['for', 'to', 'at', 'in'], 1, 'Cấu trúc chuẩn: "Nice to meet you".']
+        ],
+        sentences: [
+          ['Tôi là sinh viên đại học.', ['I', 'am', 'a', 'university', 'student']],
+          ['Rất vui được gặp bạn.', ['Nice', 'to', 'meet', 'you', 'today']],
+          ['Cô ấy học tiếng Anh mỗi ngày.', ['She', 'learns', 'English', 'every', 'day']],
+          ['Gia đình tôi sống ở Việt Nam.', ['My', 'family', 'lives', 'in', 'Vietnam']],
+          ['Cảm ơn sự giúp đỡ của bạn.', ['Thank', 'you', 'for', 'your', 'help']],
+          ['Hôm nay bạn có khỏe không?', ['How', 'are', 'you', 'doing', 'today']],
+          ['Chúng tôi là những người bạn tốt.', ['We', 'are', 'very', 'good', 'friends']],
+          ['Tên của tôi là Hải Yến.', ['My', 'full', 'name', 'is', 'Hai Yen']],
+          ['Anh ấy thích nghe nhạc buổi tối.', ['He', 'likes', 'listening', 'to', 'music']],
+          ['Chào buổi sáng các bạn!', ['Good', 'morning', 'to', 'everyone', 'here']]
+        ],
+        listening: [
+          ['Nice to meet you', ['Nice to meet you', 'Night to see you', 'Nine to meet you', 'Nice too meat you']],
+          ['How are you today?', ['How are you today?', 'Who are you today?', 'How old are you?', 'Where are you today?']],
+          ['I am a student', ['I am a student', 'I have a studio', 'I am studying', 'I was a student']],
+          ['Thank you very much', ['Thank you very much', 'Thanks you so many', 'Thank your mother', 'Think you very much']],
+          ['See you tomorrow morning', ['See you tomorrow morning', 'See your mother tonight', 'She is coming morning', 'See you to market']],
+          ['Where do you live?', ['Where do you live?', 'When do you leave?', 'What do you love?', 'Where are you from?']],
+          ['I love my family', ['I love my family', 'I live with friends', 'I like my father', 'I loved my family']],
+          ['Have a great day', ['Have a great day', 'Has a good way', 'Have a green tea', 'Half a great day']],
+          ['Can you help me?', ['Can you help me?', 'Can she hear me?', 'Could you tell me?', 'Can you hold me?']],
+          ['Welcome to Vietnam', ['Welcome to Vietnam', 'Well come to Vinh', 'Welcome two visitors', 'We come to Vietnam']]
+        ]
+      },
+      {
+        id: 2,
+        title: 'Chặng 2: Công việc & Học tập',
+        syllabus: 'Nội dung: Thì hiện tại hoàn thành, động từ khuyết thiếu, từ vựng kế toán/thư viện & nhập vai nhóm dự án.',
+        grammarFocus: 'Chuyên đề: Hiện tại hoàn thành, V-ing sau enjoy/interested in & so sánh hơn/nhất',
+        vocabPreview: ['Accounting (Kế toán)', 'Deadline (Hạn chót)', 'Certificate (Chứng chỉ)', 'Knowledge (Kiến thức)'],
+        free: true,
+        vocab: [
+          ['Accounting', '/əˈkaʊn.tɪŋ/', 'Kế toán', 'She is majoring in accounting.', 'Danh từ'],
+          ['Library', '/ˈlaɪ.brər.i/', 'Thư viện', 'We often study in the library.', 'Danh từ'],
+          ['Deadline', '/ˈded.laɪn/', 'Hạn chót', 'We must finish the report before the deadline.', 'Danh từ'],
+          ['Meeting', '/ˈmiː.tɪŋ/', 'Cuộc họp', 'The team meeting starts at 9 AM.', 'Danh từ'],
+          ['Project', '/ˈprɒdʒ.ekt/', 'Dự án, đồ án', 'Our group project was a big success.', 'Danh từ'],
+          ['Schedule', '/ˈʃed.juːl/', 'Lịch trình', 'Check your class schedule for Monday.', 'Danh từ'],
+          ['Knowledge', '/ˈnɒl.ɪdʒ/', 'Kiến thức', 'Reading books expands your knowledge.', 'Danh từ'],
+          ['Certificate', '/səˈtɪf.ɪ.kət/', 'Chứng chỉ', 'She earned a general accounting certificate.', 'Danh từ'],
+          ['Interview', '/ˈɪn.tə.vjuː/', 'Phỏng vấn', 'He prepared well for the job interview.', 'Danh từ'],
+          ['Success', '/səkˈses/', 'Thành công', 'Hard work is the key to success.', 'Danh từ']
+        ],
+        grammar: [
+          ['We _____ on this project since last week.', ['work', 'have worked', 'worked', 'working'], 1, '"Since last week" là dấu hiệu hiện tại hoàn thành.'],
+          ['You _____ submit the report before Friday.', ['must', 'can to', 'must to', 'having'], 0, '"Must" đi với động từ nguyên thể.'],
+          ['She is interested _____ learning Chinese.', ['on', 'at', 'in', 'with'], 2, 'Cấu trúc: "interested in + V-ing".'],
+          ['If you study hard, you _____ pass the exam.', ['will', 'would', 'did', 'are'], 0, 'Câu điều kiện loại 1 dùng "will + V".'],
+          ['The meeting was _____ than we expected.', ['long', 'longer', 'longest', 'more long'], 1, 'So sánh hơn của "long" là "longer".'],
+          ['He enjoys _____ new languages.', ['learn', 'to learn', 'learning', 'learned'], 2, 'Sau "enjoy" dùng danh động từ (V-ing).'],
+          ['Our classes start _____ 7:00 AM.', ['in', 'on', 'at', 'for'], 2, 'Dùng "at" trước giờ cụ thể.'],
+          ['This is the _____ important lesson.', ['more', 'most', 'much', 'many'], 1, 'So sánh nhất của tính từ dài dùng "the most".'],
+          ['They _____ an accounting seminar yesterday.', ['attend', 'attended', 'attending', 'attends'], 1, '"Yesterday" chia quá khứ đơn (attended).'],
+          ['Could you _____ me your notes?', ['lend', 'lending', 'to lend', 'lent'], 0, 'Sau "Could you" dùng động từ nguyên thể.']
+        ],
+        sentences: [
+          ['Chúng tôi đang làm bài tập nhóm.', ['We', 'are', 'doing', 'our', 'group', 'project']],
+          ['Cô ấy có chứng chỉ kế toán.', ['She', 'has', 'an', 'accounting', 'certificate']],
+          ['Hạn chót nộp bài là thứ Sáu.', ['The', 'submission', 'deadline', 'is', 'on', 'Friday']],
+          ['Tôi thường ôn bài ở thư viện.', ['I', 'usually', 'review', 'lessons', 'in', 'library']],
+          ['Cuộc họp bắt đầu lúc chín giờ.', ['The', 'team', 'meeting', 'starts', 'at', 'nine']],
+          ['Chăm chỉ là chìa khóa thành công.', ['Hard', 'work', 'is', 'key', 'to', 'success']],
+          ['Anh ấy đang chuẩn bị phỏng vấn.', ['He', 'is', 'preparing', 'for', 'the', 'interview']],
+          ['Kiến thức rất quan trọng với sinh viên.', ['Knowledge', 'is', 'very', 'important', 'for', 'students']],
+          ['Lịch học sáng thứ Hai của tôi.', ['My', 'class', 'schedule', 'on', 'Monday', 'morning']],
+          ['Họ đã hoàn thành xuất sắc dự án.', ['They', 'completed', 'the', 'project', 'very', 'well']]
+        ],
+        listening: [
+          ['The meeting starts at nine', ['The meeting starts at nine', 'The meaning starts at night', 'My team stays at nine', 'The meeting stops at five']],
+          ['She studies accounting at university', ['She studies accounting at university', 'She studied counting at school', 'He studies economics at college', 'She starts accounting this year']],
+          ['Practice makes perfect', ['Practice makes perfect', 'Practices make person', 'Practicing made people', 'Practical makes profit']],
+          ['We finished the group essay', ['We finished the group essay', 'We finish the great easy', 'They furnished the group area', 'We missed the group lesson']],
+          ['Check your schedule for tomorrow', ['Check your schedule for tomorrow', 'Change your school for today', 'Check our student list tomorrow', 'Take your seat for tomorrow']],
+          ['He passed the final exam', ['He passed the final exam', 'She failed the first exam', 'He asked the final question', 'We passed the five exams']],
+          ['Reading expands your knowledge', ['Reading expands your knowledge', 'Writing explains your college', 'Reading expects good results', 'Leading expands our network']],
+          ['Do not miss the deadline', ['Do not miss the deadline', 'Do not meet the headline', 'Do not make a red line', 'Do not miss the timeline']],
+          ['She got a new certificate', ['She got a new certificate', 'She bought a new computer', 'He got two certificates', 'She wrote a nice letter']],
+          ['Teamwork brings great results', ['Teamwork brings great results', 'Homework brings good grades', 'Teamwork builds strong bonds', 'Teams work in great rooms']]
+        ]
+      },
+      {
+        id: 3,
+        title: 'Chặng 3: Du lịch & Khám phá',
+        syllabus: 'Nội dung: Thì quá khứ đơn, từ vựng sân bay/khách sạn/bản đồ & nhập vai hướng dẫn viên du lịch.',
+        grammarFocus: 'Chuyên đề: Quá khứ đơn, câu hỏi How much, lời khuyên Should & giới từ chỉ phương tiện/giờ',
+        vocabPreview: ['Passport (Hộ chiếu)', 'Luggage (Hành lý)', 'Destination (Điểm đến)', 'Sightseeing (Ngắm cảnh)'],
+        free: true,
+        vocab: [
+          ['Passport', '/ˈpɑːs.pɔːt/', 'Hộ chiếu', 'Do not forget your passport at home.', 'Danh từ'],
+          ['Luggage', '/ˈlʌɡ.ɪdʒ/', 'Hành lý', 'How much luggage are you carrying?', 'Danh từ'],
+          ['Airport', '/ˈeə.pɔːt/', 'Sân bay', 'We arrived at the airport two hours early.', 'Danh từ'],
+          ['Ticket', '/ˈtɪk.ɪt/', 'Vé tàu/xe/máy bay', 'I booked a round-trip flight ticket.', 'Danh từ'],
+          ['Hotel', '/həʊˈtel/', 'Khách sạn', 'The hotel overlooks the beach.', 'Danh từ'],
+          ['Destination', '/ˌdes.tɪˈneɪ.ʃən/', 'Điểm đến', 'Da Nang is a popular tourist destination.', 'Danh từ'],
+          ['Sightseeing', '/ˈsaɪtˌsiː.ɪŋ/', 'Ngắm cảnh', 'We went sightseeing around the old town.', 'Danh từ'],
+          ['Map', '/mæp/', 'Bản đồ', 'Let us check the map to find the museum.', 'Danh từ'],
+          ['Adventure', '/ədˈven.tʃər/', 'Chuyến phiêu lưu', 'Traveling solo is an exciting adventure.', 'Danh từ'],
+          ['Souvenir', '/ˌsuː.vənˈɪər/', 'Quà lưu niệm', 'I bought some local souvenirs for my brother.', 'Danh từ']
+        ],
+        grammar: [
+          ['We _____ to Hue last summer.', ['travel', 'traveled', 'traveling', 'travels'], 1, '"Last summer" dùng quá khứ đơn (traveled).'],
+          ['How _____ does a train ticket cost?', ['many', 'much', 'long', 'far'], 1, 'Hỏi giá tiền dùng "How much".'],
+          ['You should _____ your hotel room in advance.', ['book', 'booked', 'booking', 'to book'], 0, 'Sau "should" dùng động từ nguyên thể.'],
+          ['The airport is _____ from the city center.', ['far', 'farther', 'farthest', 'more far'], 0, 'Tính từ gốc miêu tả khoảng cách là "far".'],
+          ['There _____ many tourists on the beach.', ['is', 'are', 'was', 'be'], 1, 'Danh từ số nhiều dùng "are".'],
+          ['We went sightseeing _____ foot.', ['by', 'on', 'in', 'with'], 1, 'Cụm cố định: "on foot" (đi bộ).'],
+          ['She is packing _____ luggage right now.', ['she', 'her', 'hers', 'him'], 1, 'Tính từ sở hữu của "She" là "her".'],
+          ['Have you ever _____ abroad?', ['be', 'been', 'being', 'was'], 1, '"Have you ever + been" hỏi trải nghiệm.'],
+          ['The flight departs _____ 8:30 PM.', ['on', 'in', 'at', 'to'], 2, 'Trước giờ cụ thể dùng "at".'],
+          ['I need a map _____ find the station.', ['for', 'to', 'so', 'by'], 1, 'Dùng "to + V" chỉ mục đích.']
+        ],
+        sentences: [
+          ['Đừng quên mang theo hộ chiếu.', ['Do', 'not', 'forget', 'your', 'passport']],
+          ['Chúng tôi đến sân bay rất sớm.', ['We', 'arrived', 'at', 'the', 'airport', 'early']],
+          ['Tôi đã đặt vé máy bay khứ hồi.', ['I', 'booked', 'a', 'round-trip', 'flight', 'ticket']],
+          ['Khách sạn nằm ngay cạnh bãi biển.', ['The', 'hotel', 'is', 'next', 'to', 'beach']],
+          ['Họ đi ngắm cảnh quanh phố cổ.', ['They', 'went', 'sightseeing', 'around', 'old', 'town']],
+          ['Tôi mua quà lưu niệm cho em trai.', ['I', 'bought', 'souvenirs', 'for', 'my', 'brother']],
+          ['Hãy xem bản đồ để tìm đường.', ['Let', 'us', 'check', 'the', 'city', 'map']],
+          ['Hành lý của bạn nặng bao nhiêu?', ['How', 'heavy', 'is', 'your', 'travel', 'luggage']],
+          ['Đà Nẵng là điểm đến rất nổi tiếng.', ['Da Nang', 'is', 'a', 'famous', 'tourist', 'destination']],
+          ['Du lịch mang lại nhiều trải nghiệm mới.', ['Traveling', 'brings', 'many', 'exciting', 'new', 'experiences']]
+        ],
+        listening: [
+          ['Please show me your passport', ['Please show me your passport', 'Please sell me your postcard', 'Please show him your password', 'Please send me your report']],
+          ['Where is the nearest train station?', ['Where is the nearest train station?', 'Where is the next bus stop?', 'When is the earliest train leaving?', 'What is the largest police station?']],
+          ['I would like to book a room', ['I would like to book a room', 'I would like to look at moon', 'I will try to clean a room', 'I would love to cook at noon']],
+          ['Our flight is delayed by one hour', ['Our flight is delayed by one hour', 'Our light is displayed for an hour', 'The night is decided in one hour', 'Our flight is departing right now']],
+          ['Let us take some photos here', ['Let us take some photos here', 'Let him make some posters there', 'Let us buy some tickets here', 'Let us take four bottles here']],
+          ['How much is a round-trip ticket?', ['How much is a round-trip ticket?', 'How many are round-trip tickets?', 'How long is a road trip today?', 'How much is a one-way ticket?']],
+          ['We enjoyed the local street food', ['We enjoyed the local street food', 'We avoided the noisy street road', 'They ordered the lovely sweet fruit', 'We enjoyed the hotel seafood']],
+          ['Turn left at the traffic lights', ['Turn left at the traffic lights', 'Turn right at the terrible night', 'Turn back at the station gate', 'Go straight past the traffic signs']],
+          ['The scenery here is breathtaking', ['The scenery here is breathtaking', 'The cinema there is entertaining', 'The season here is refreshing', 'The scenery near is heartbreaking']],
+          ['Have a safe and pleasant journey', ['Have a safe and pleasant journey', 'Have a save and present morning', 'Has a safe and peaceful holiday', 'Have a nice and sunny Sunday']]
+        ]
+      },
+      {
+        id: 4,
+        title: 'Chặng 4: Ẩm thực, Bánh, Kem & Mua sắm (Plus/Pro)',
+        syllabus: 'Nội dung: Làm bánh, kem, món ăn ngon, gọi món, ưu đãi giảm giá, thanh toán QR & thái độ đầu bếp.',
+        grammarFocus: 'Chuyên đề: How many/How much, Some/Any, Prefer A to B & động từ tri giác',
+        vocabPreview: ['Delicious (Ngon miệng)', 'Discount (Giảm giá)', 'Receipt (Hóa đơn)', 'Affordable (Phải chăng)'],
+        free: false,
+        vocab: [
+          ['Delicious', '/dɪˈlɪʃ.əs/', 'Ngon miệng', 'Vietnamese pho and cakes are truly delicious.', 'Tính từ'],
+          ['Discount', '/ˈdɪs.kaʊnt/', 'Giảm giá', 'Is there any student discount available?', 'Danh từ'],
+          ['Receipt', '/rɪˈsiːt/', 'Hóa đơn biên nhận', 'Please keep your receipt for warranty.', 'Danh từ'],
+          ['Menu', '/ˈmen.juː/', 'Thực đơn', 'Could we see the menu, please?', 'Danh từ'],
+          ['Ingredient', '/ɪnˈɡriː.di.ənt/', 'Nguyên liệu', 'Fresh ingredients make the cake and food taste better.', 'Danh từ'],
+          ['Customer', '/ˈkʌs.tə.mər/', 'Khách hàng', 'The bakery offers great customer service.', 'Danh từ'],
+          ['Affordable', '/əˈfɔː.də.bəl/', 'Giá cả phải chăng', 'This restaurant serves affordable meals.', 'Tính từ'],
+          ['Beverage', '/ˈbev.ər.ɪdʒ/', 'Đồ uống', 'What beverage would you like to order?', 'Danh từ'],
+          ['Cashier', '/kæʃˈɪər/', 'Thu ngân', 'You can pay by QR code at the cashier.', 'Danh từ'],
+          ['Bargain', '/ˈbɑː.ɡɪn/', 'Món hời, mặc cả', 'This sweet treat was a real bargain.', 'Danh từ']
+        ],
+        grammar: [
+          ['How _____ cakes and ice creams do we need?', ['much', 'many', 'any', 'little'], 1, '"Cakes and ice creams" đếm được số nhiều nên dùng "How many".'],
+          ['Would you like _____ cup of green tea?', ['a', 'an', 'some', 'any'], 0, 'Danh từ số ít bắt đầu phụ âm dùng "a".'],
+          ['This cake is _____ sweeter than that one.', ['more', 'much', 'many', 'as'], 1, 'Nhấn mạnh so sánh hơn dùng "much sweeter".'],
+          ['Can I pay _____ credit card or QR code?', ['with', 'by', 'in', 'on'], 1, 'Phương thức thanh toán dùng "by".'],
+          ['There is not _____ ice cream left in the freezer.', ['many', 'some', 'any', 'few'], 2, 'Câu phủ định dùng "any".'],
+          ['The ice cream tastes really _____.', ['good', 'well', 'goodly', 'best'], 0, 'Sau "taste" dùng tính từ "good".'],
+          ['She prefers cake _____ ice cream.', ['than', 'to', 'over', 'from'], 1, '"Prefer A to B".'],
+          ['I am looking _____ fresh ingredients.', ['at', 'for', 'after', 'into'], 1, '"Look for" nghĩa là tìm kiếm.'],
+          ['These dishes are too spicy _____ me.', ['to', 'with', 'for', 'at'], 2, '"Too + adj + for + someone".'],
+          ['Every cake in this shop _____ baked fresh.', ['is', 'are', 'were', 'have'], 0, '"Every + danh từ số ít" chia động từ số ít (is).']
+        ],
+        sentences: [
+          ['Chiếc bánh kem này thực sự rất ngon.', ['This', 'cream', 'cake', 'is', 'very', 'delicious']],
+          ['Cho tôi xem thực đơn được không?', ['Could', 'I', 'see', 'the', 'menu', 'please']],
+          ['Tiệm bánh đang giảm giá hai mươi phần trăm.', ['The', 'bakery', 'offers', 'twenty', 'percent', 'discount']],
+          ['Bạn có thể thanh toán bằng mã QR.', ['You', 'can', 'pay', 'by', 'QR', 'code']],
+          ['Vui lòng giữ lại hóa đơn mua hàng.', ['Please', 'keep', 'your', 'shopping', 'receipt', 'carefully']],
+          ['Quán ăn này có mức giá phải chăng.', ['This', 'food', 'shop', 'has', 'affordable', 'prices']],
+          ['Nguyên liệu tươi giúp làm bánh ngon hơn.', ['Fresh', 'ingredients', 'make', 'baking', 'much', 'better']],
+          ['Bạn muốn gọi đồ uống gì ạ?', ['What', 'beverage', 'would', 'you', 'like', 'today']],
+          ['Món kem dâu này là một món hời.', ['This', 'strawberry', 'ice', 'cream', 'was', 'bargain']],
+          ['Khách hàng luôn hài lòng với món ăn.', ['Customers', 'are', 'always', 'happy', 'with', 'food']]
+        ],
+        listening: [
+          ['Can I have the bill please?', ['Can I have the bill please?', 'Can I hold the bell please?', 'Could I see the pill please?', 'Can I have a bowl please?']],
+          ['Do you accept mobile payments?', ['Do you accept mobile payments?', 'Do you expect modern patients?', 'Did you receive my payment?', 'Do you offer monthly plans?']],
+          ['This cake is on sale today', ['This cake is on sale today', 'This desk is for mail today', 'His address is safe today', 'This cake is too small today']],
+          ['I would like a table for two', ['I would like a table for two', 'I would love a ticket for you', 'I will buy a table too', 'I would like to talk to you']],
+          ['The food and ice cream are tasty', ['The food and ice cream are tasty', 'The fruit there is sweet and juicy', 'The floor here is clean and tidy', 'The food near is fast and cheap']],
+          ['Where is the dessert counter?', ['Where is the dessert counter?', 'Where is the sitting room?', 'When is the meeting time?', 'Where is the dining hall?']],
+          ['Here is your change and receipt', ['Here is your change and receipt', 'Here is your chance to repeat', 'There is your chair and seat', 'Here is your check and credit']],
+          ['I am allergic to seafood', ['I am allergic to seafood', 'I am addicted to fast food', 'I am looking for street food', 'I am ready to see food']],
+          ['Could you wrap this cake as a gift?', ['Could you wrap this cake as a gift?', 'Could you write this on a list?', 'Can you grab this in a lift?', 'Could you send this as a file?']],
+          ['Everything looks wonderful', ['Everything looks wonderful', 'Everyone works carefully', 'Anything sounds colorful', 'Everything cooks naturally']]
+        ]
+      },
+      {
+        id: 5,
+        title: 'Chặng 5: Không khí xanh, Quét rác & Môi trường (Plus/Pro)',
+        syllabus: 'Nội dung: Không khí trong lành, quét rác, bỏ rác vào thùng, bảo vệ môi trường & phản ứng của nhân vật.',
+        grammarFocus: 'Chuyên đề: Đảo ngữ điều kiện loại 3, Bị động quá khứ, Look forward to + V-ing & Mệnh đề quan hệ',
+        vocabPreview: ['Fresh air (Không khí trong lành)', 'Sweep trash (Quét rác)', 'Trash bin (Thùng rác)', 'Environment (Môi trường)'],
+        free: false,
+        vocab: [
+          ['Fresh air', '/freʃ eər/', 'Không khí trong lành', 'We enjoy fresh air in the green park.', 'Cụm danh từ'],
+          ['Sweep', '/swiːp/', 'Quét (rác, sân)', 'Please sweep the trash off the walkway.', 'Động từ'],
+          ['Trash bin', '/ˈtræʃ bɪn/', 'Thùng rác', 'Put trash in the bin, not on the ground.', 'Danh từ'],
+          ['Environment', '/ɪnˈvaɪ.rən.mənt/', 'Môi trường', 'Everyone must protect our environment.', 'Danh từ'],
+          ['Pollution', '/pəˈluː.ʃən/', 'Sự ô nhiễm', 'Air pollution harms human health.', 'Danh từ'],
+          ['Recycle', '/ˌriːˈsaɪ.kəl/', 'Tái chế', 'We recycle paper and plastic bottles.', 'Động từ'],
+          ['Litter', '/ˈlɪt.ər/', 'Rác thải vương vãi', 'Do not drop litter in public places.', 'Danh từ'],
+          ['Clean', '/kliːn/', 'Sạch sẽ, dọn sạch', 'Let’s keep the air and streets clean.', 'Tính từ / Động từ'],
+          ['Breathe', '/briːð/', 'Hít thở', 'It feels great to breathe clean air.', 'Động từ'],
+          ['Achievement', '/əˈtʃiːv.mənt/', 'Thành tựu', 'A clean neighborhood is a proud achievement.', 'Danh từ']
+        ],
+        grammar: [
+          ['Had we acted earlier, we _____ kept the air cleaner.', ['would have', 'will have', 'would', 'had'], 0, 'Đảo ngữ câu điều kiện loại 3: "would have + V3".'],
+          ['The trash _____ into the bin right after cleaning.', ['was put', 'putted', 'is putting', 'has put'], 0, 'Bị động quá khứ đơn của "put" là "was put".'],
+          ['Not only _____ clean, the air is also fresh.', ['it is', 'is it', 'does it', 'it does'], 1, 'Đảo ngữ với "Not only": "is it".'],
+          ['We look forward to _____ with green volunteers.', ['collaborate', 'collaborating', 'collaborated', 'collaborates'], 1, '"Look forward to + V-ing".'],
+          ['The street must be swept _____ the cleaning crew.', ['with', 'by', 'from', 'for'], 1, 'Tác nhân trong câu bị động dùng "by".'],
+          ['Despite _____ challenges, they kept the park clean.', ['face', 'facing', 'faced', 'to face'], 1, 'Sau "Despite" dùng V-ing hoặc danh từ.'],
+          ['It is essential that everyone _____ trash in the bin.', ['put', 'puts', 'putting', 'putted'], 0, 'Thức giả định dùng nguyên thể không chia.'],
+          ['Air quality improved steadily _____ the cleanup campaign.', ['during', 'while', 'when', 'since'], 0, 'Trước cụm danh từ thời gian dùng "during".'],
+          ['She is the volunteer _____ effort kept the air fresh.', ['who', 'whom', 'whose', 'which'], 2, 'Sở hữu cách đứng trước danh từ dùng "whose".'],
+          ['By noon, we _____ swept all the fallen leaves.', ['will have', 'have', 'are', 'would'], 0, '"By noon" dùng tương lai hoàn thành.']
+        ],
+        sentences: [
+          ['Hãy quét rác và bỏ rác vào thùng.', ['Sweep', 'trash', 'and', 'put', 'in', 'bin']],
+          ['Không khí hôm nay thật trong lành.', ['The', 'air', 'today', 'is', 'very', 'fresh']],
+          ['Đừng xả rác bừa bãi ra đường.', ['Do', 'not', 'drop', 'litter', 'on', 'street']],
+          ['Chúng ta cùng bảo vệ môi trường.', ['Let', 'us', 'protect', 'our', 'clean', 'environment']],
+          ['Bỏ rác vào thùng giúp giữ sạch phố.', ['Putting', 'trash', 'in', 'bin', 'keeps', 'clean']],
+          ['Giảm ô nhiễm giúp không khí tốt hơn.', ['Reducing', 'pollution', 'makes', 'air', 'much', 'better']],
+          ['Chúng tôi thích hít thở không khí trong lành.', ['We', 'love', 'breathing', 'fresh', 'outdoor', 'air']],
+          ['Họ quét dọn sạch sẽ sân trường.', ['They', 'swept', 'the', 'schoolyard', 'completely', 'clean']],
+          ['Tái chế rác thải là việc làm tốt.', ['Recycling', 'waste', 'is', 'a', 'great', 'habit']],
+          ['Môi trường xanh mang lại cuộc sống khỏe mạnh.', ['Green', 'environment', 'brings', 'healthy', 'daily', 'life']]
+        ],
+        listening: [
+          ['Put trash in the bin please', ['Put trash in the bin please', 'Push grass in the wind please', 'Put brush in the tin please', 'Pull trash on the floor please']],
+          ['Fresh air is good for health', ['Fresh air is good for health', 'Flash car is good for wealth', 'Flesh pair is good for stealth', 'Fresh hair is good for health']],
+          ['Sweep the trash off the street', ['Sweep the trash off the street', 'Sweet the grass on the treat', 'Sweep the brush of the seat', 'Keep the flash off the street']],
+          ['Do not pollute the environment', ['Do not pollute the environment', 'Do not salute the government', 'Do not compute the experiment', 'Do not refute the argument']],
+          ['The air feels cool and clean', ['The air feels cool and clean', 'The hair feels wool and green', 'The pair heals pool and beam', 'The air steals tool and mean']],
+          ['Let us recycle plastic bottles', ['Let us recycle plastic bottles', 'Let us recite magic novels', 'Let us revise traffic rules', 'Let us invite classic models']],
+          ['Keep the park clean and green', ['Keep the park clean and green', 'Keep the dark screen and bean', 'Deep the mark clean and keen', 'Keep the bark lean and mean']],
+          ['Trash bins are over there', ['Trash bins are over there', 'Flash pins are over here', 'Crash tins are over where', 'Brush fins are over there']],
+          ['Stop air pollution today', ['Stop air pollution today', 'Shop fair solution today', 'Drop rare intuition today', 'Stop pair illusion today']],
+          ['Thank you for keeping it tidy', ['Thank you for keeping it tidy', 'Thank you for sleeping lightly', 'Thank you for speaking brightly', 'Thank you for meeting nightly']]
+        ]
+      }
+    ];
+
+    // TRẠNG THÁI LƯU TRỮ
+    let state = JSON.parse(localStorage.getItem('lumiere_rp_v1')) || {
+      xp: 120, streak: 3, hearts: 5, plan: 'FREE', unitId: 1,
+      dailyDone: 1, chestClaimed: false,
+      roomCode: 'NHOM-K66',
+      members: [
+        { id: 1, name: 'Hải Yến (Bạn)', status: 'Đang học Chặng 1', xp: 120, avatar: '✨', speaking: false },
+        { id: 2, name: 'Minh Anh', status: 'Đang bật Mic thảo luận', xp: 450, avatar: '🦊', speaking: true },
+        { id: 3, name: 'Tuấn Kiệt', status: 'Đang làm 10 câu ngữ pháp', xp: 340, avatar: '🐼', speaking: false },
+        { id: 4, name: 'Lan Chi', status: 'Đang nhập vai nhân vật', xp: 330, avatar: '🐰', speaking: false }
+      ],
+      messages: [
+        { sender: 'Minh Anh', text: 'Mọi người bật Mic lên luyện đọc & thử phần Nhập Vai Nhân Vật nha!' },
+        { sender: 'Tuấn Kiệt', text: 'Phần Chặng 5 quét rác & bỏ rác vào thùng vui lắm, chọn sai là nhân vật cau mày liền 😂' }
+      ]
+    };
+
+    let idx = { fc: 0, gram: 0, sent: 0, listen: 0, rp: 0, speak: 0 };
+    let gramCombo = 0, selectedWords = [], firstPick = null, matchedCount = 0, timerInterval = null, pendingPlan = 'FREE';
+    let pomoSeconds = 25 * 60, pomoInterval = null;
+    let micActive = false, speakerOn = true, audioStream = null, audioCtx = null, analyser = null, micAnimId = null;
+
+    function saveState() {
+      localStorage.setItem('lumiere_rp_v1', JSON.stringify(state));
+      updateHeader();
+    }
+    function getUnit() { return UNITS.find(u => u.id === state.unitId) || UNITS[0]; }
+    function getRoleplayPack() { return ROLEPLAY_BY_UNIT[state.unitId] || ROLEPLAY_BY_UNIT[1]; }
+    function canAccessUnit(u) { return u.free || state.plan === 'PLUS' || state.plan === 'PRO'; }
+
+    function recordActivity(xpAmount) {
+      const mult = state.plan === 'PRO' ? 2 : 1;
+      state.xp += xpAmount * mult;
+      if (state.dailyDone < 5) state.dailyDone++;
+      playTone('good');
+      saveState();
+    }
+
+    function claimDailyChest() {
+      if (state.dailyDone < 5) {
+        alert(`Bạn đã hoàn thành ${state.dailyDone}/5 hoạt động hôm nay. Làm thêm ${5 - state.dailyDone} hoạt động nữa để mở Rương Quà (+50 XP) nhé!`);
+        return;
+      }
+      if (state.chestClaimed) {
+        alert('Bạn đã nhận Rương Quà hôm nay rồi! Tiếp tục chinh phục các chặng nhé.');
+        return;
+      }
+      state.chestClaimed = true;
+      state.xp += 50;
+      playTone('good');
+      saveState();
+      alert('🎁 Chúc mừng! Bạn đã mở Rương Quà Hằng Ngày và nhận thưởng +50 XP!');
+    }
+
+    function updateHeader() {
+      const u = getUnit();
+      document.getElementById('stat-xp').textContent = `${state.xp} XP`;
+      document.getElementById('stat-streak').textContent = `${state.streak} ngày liên tiếp`;
+      document.getElementById('stat-hearts').textContent = state.plan === 'FREE' ? state.hearts : '∞';
+      document.getElementById('active-unit-title').textContent = u.title;
+      document.getElementById('active-unit-syllabus').textContent = u.syllabus;
+      document.getElementById('gram-rule-banner').textContent = u.grammarFocus;
+
+      document.getElementById('daily-count').textContent = `${state.dailyDone}/5`;
+      document.getElementById('daily-bar').style.width = `${(state.dailyDone / 5) * 100}%`;
+      const chestBtn = document.getElementById('chest-btn');
+      if (state.chestClaimed) {
+        chestBtn.textContent = '✅ Đã nhận +50 XP';
+      } else if (state.dailyDone >= 5) {
+        chestBtn.textContent = '🎁 Mở Rương Ngay!';
+        chestBtn.className = 'btn-sunset px-4 py-2.5 rounded-xl text-xs font-extrabold animate-bounce';
+      }
+
+      if (state.members && state.members[0]) {
+        state.members[0].xp = state.xp;
+        state.members[0].speaking = micActive;
+      }
+
+      const badge = document.getElementById('plan-badge');
+      if (state.plan === 'PLUS') {
+        badge.textContent = '⭐ PLUS';
+        badge.className = 'px-3 py-1.5 rounded-full bg-teal-500/20 text-teal-200 border border-teal-400/40 font-extrabold';
+      } else if (state.plan === 'PRO') {
+        badge.textContent = '👑 PRO VIP (x2 XP)';
+        badge.className = 'px-3 py-1.5 rounded-full bg-amber-400 text-slate-950 font-extrabold';
+      } else {
+        badge.textContent = 'FREE';
+        badge.className = 'px-3 py-1.5 rounded-full bg-white/10 text-slate-200 border border-white/10';
+      }
+    }
+
+    function loseHeart() {
+      playTone('bad');
+      if (state.plan !== 'FREE') return;
+      if (state.hearts > 0) state.hearts--;
+      saveState();
+      if (state.hearts === 0) {
+        alert('Bạn đã hết 5 lượt tim miễn phí! Nâng cấp Plus hoặc Pro để học không giới hạn tim nhé.');
+        switchTab('pricing');
+      }
+    }
+
+    function speakText(txt, rate = 1) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'en-US';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function selectUnit(id, targetTab = null) {
+      const u = UNITS.find(item => item.id === id);
+      if (!u) return;
+      if (!canAccessUnit(u)) {
+        alert(`🔒 ${u.title} dành cho gói Plus hoặc Pro. Mở khóa ngay nhé!`);
+        switchTab('pricing');
+        return;
+      }
+      state.unitId = id;
+      idx = { fc: 0, gram: 0, sent: 0, listen: 0, rp: 0, speak: 0 };
+      gramCombo = 0;
+      saveState();
+      renderPath();
+      renderCard();
+      renderGrammar();
+      renderSentence();
+      renderListening();
+      renderRoleplay();
+      renderSpeaking();
+      if (targetTab) switchTab(targetTab);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('btn-sunset'));
+      const activeBtn = document.getElementById('nav-' + tabId);
+      if (activeBtn && !['nav-roleplay', 'nav-game', 'nav-speaking', 'nav-pricing', 'nav-squad'].includes(tabId)) {
+        activeBtn.classList.add('btn-sunset');
+      }
+
+      if (tabId === 'path') renderPath();
+      if (tabId === 'flashcards') renderCard();
+      if (tabId === 'grammar') renderGrammar();
+      if (tabId === 'sentence') renderSentence();
+      if (tabId === 'listening') renderListening();
+      if (tabId === 'roleplay') renderRoleplay();
+      if (tabId === 'game') startGame();
+      if (tabId === 'speaking') renderSpeaking();
+      if (tabId === 'leaderboard') renderLeaderboard();
+      if (tabId === 'squad') renderSquad();
+    }
+
+    // 01. LỘ TRÌNH 5 CHẶNG
+    function renderPath() {
+      document.getElementById('unit-quick-pills').innerHTML = UNITS.map(u => {
+        const locked = !canAccessUnit(u);
+        const active = state.unitId === u.id;
+        return `<button onclick="selectUnit(${u.id})" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${active ? 'btn-sunset' : 'bg-white/10 text-slate-300 hover:bg-white/15'}">
+          ${locked ? '🔒 ' : ''}Chặng ${u.id}
+        </button>`;
+      }).join('');
+
+      const mods = [
+        ['flashcards', '🗂️ 10 Từ vựng 3D', 'Từ loại, IPA & ví dụ'],
+        ['grammar', '⚡ 10 Ngữ pháp', 'Lý thuyết & trắc nghiệm'],
+        ['sentence', '🧩 10 Ghép câu', 'Lắp ráp câu giao tiếp'],
+        ['listening', '🎧 10 Luyện nghe', 'Nghe chuẩn & đọc chậm'],
+        ['roleplay', '🎭 Nhập Vai', 'Vui vẻ hoặc bực bội']
+      ];
+
+      document.getElementById('units-container').innerHTML = UNITS.map(u => {
+        const locked = !canAccessUnit(u);
+        const active = state.unitId === u.id;
+        return `
+          <div class="glass-box card-lift rounded-3xl p-6 ${active ? 'border-amber-400/55' : ''}">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-white/10">
+              <div class="space-y-1.5 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-widest ${locked ? 'text-amber-300' : 'text-teal-300'}">
+                    ${locked ? '🔒 Yêu cầu Plus / Pro' : (active ? '✦ Đang học chặng này' : '✦ Chặng mở khóa')}
+                  </span>
+                  <span class="text-[11px] text-slate-400">• Bối cảnh &amp; nhân vật riêng</span>
+                </div>
+                <h3 class="font-editorial text-xl sm:text-2xl font-extrabold text-white">${u.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-300">${u.syllabus}</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${u.vocabPreview.map(w => `<span class="px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-amber-200 font-semibold">${w}</span>`).join('')}
+                </div>
+              </div>
+              <button onclick="selectUnit(${u.id}, 'roleplay')" class="${locked ? 'px-4 py-2.5 rounded-xl bg-white/10 text-amber-300 border border-amber-400/30 text-xs font-bold' : 'btn-sunset px-5 py-3 rounded-xl text-xs font-extrabold'}">
+                ${locked ? 'Mở khóa chặng' : 'Nhập vai chặng này →'}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-4">
+              ${mods.map(([k, title, sub]) => `
+                <button onclick="selectUnit(${u.id}, '${k}')" class="p-3 rounded-2xl text-left transition ${locked ? 'bg-black/25 text-slate-500 border border-white/5' : 'bg-black/35 hover:bg-white/10 text-white border border-white/10'}">
+                  <p class="text-xs font-extrabold">${locked ? '🔒 ' : ''}${title}</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${sub}</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 02. FLASHCARDS
+    function currentWord() { return getUnit().vocab[idx.fc][0]; }
+    function currentExample() { return getUnit().vocab[idx.fc][3]; }
+    function renderCard() {
+      const list = getUnit().vocab;
+      const item = list[idx.fc];
+      document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+      document.getElementById('fc-word').textContent = item[0];
+      document.getElementById('fc-ipa').textContent = item[1];
+      document.getElementById('fc-meaning').textContent = item[2];
+      document.getElementById('fc-example').textContent = `"${item[3]}"`;
+      document.getElementById('fc-pos').textContent = item[4] || 'Từ vựng';
+      document.getElementById('fc-progress').textContent = `Thẻ ${idx.fc + 1} / ${list.length}`;
+      document.getElementById('fc-bar').style.width = `${((idx.fc + 1) / list.length) * 100}%`;
+      document.getElementById('fc-dots').innerHTML = list.map((_, i) => `
+        <button onclick="idx.fc=${i}; renderCard()" class="w-8 h-8 rounded-xl text-xs font-extrabold transition ${i === idx.fc ? 'btn-sunset' : 'bg-white/10 text-slate-300 hover:bg-white/20'}">${i + 1}</button>
+      `).join('');
+    }
+    function flipCard() { document.getElementById('flashcard-inner').classList.toggle('rotate-y-180'); }
+    function markMastered() { recordActivity(15); nextCard(false); }
+    function nextCard(giveXp = true) { idx.fc = (idx.fc + 1) % 10; if (giveXp) recordActivity(10); renderCard(); }
+    function prevCard() { idx.fc = (idx.fc - 1 + 10) % 10; renderCard(); }
+
+    // 03. GRAMMAR
+    function renderGrammar() {
+      const list = getUnit().grammar;
+      const item = list[idx.gram];
+      document.getElementById('gram-combo').textContent = gramCombo;
+      document.getElementById('gram-progress').textContent = `Câu ${idx.gram + 1} / ${list.length}`;
+      document.getElementById('gram-bar').style.width = `${((idx.gram + 1) / list.length) * 100}%`;
+      document.getElementById('gram-q').textContent = `${idx.gram + 1}. ${item[0]}`;
+      document.getElementById('gram-hint-box').classList.add('hidden');
+      const fb = document.getElementById('gram-feedback');
+      fb.classList.add('hidden');
+      const box = document.getElementById('gram-options');
+      box.innerHTML = '';
+      item[1].forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'p-4 rounded-2xl bg-black/35 hover:bg-white/10 border border-white/10 font-bold text-sm text-left text-white transition';
+        btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        btn.onclick = () => {
+          fb.classList.remove('hidden');
+          if (i === item[2]) {
+            gramCombo++;
+            const bonus = 15 + gramCombo * 5;
+            document.getElementById('gram-combo').textContent = gramCombo;
+            fb.className = 'p-4 rounded-2xl text-sm font-bold bg-teal-500/15 text-teal-200 border border-teal-400/35';
+            fb.textContent = `✨ Chính xác! Combo x${gramCombo} (+${bonus} XP) — ${item[3]}`;
+            recordActivity(bonus);
+          } else {
+            gramCombo = 0;
+            document.getElementById('gram-combo').textContent = 0;
+            fb.className = 'p-4 rounded-2xl text-sm font-bold bg-rose-500/15 text-rose-200 border border-rose-400/35';
+            fb.textContent = `❌ Chưa đúng — ${item[3]}`;
+            loseHeart();
+          }
+        };
+        box.appendChild(btn);
+      });
+    }
+    function useGrammarHint() {
+      if (state.plan === 'FREE') { alert('💡 Gợi ý quy tắc ngữ pháp dành cho gói Plus hoặc Pro.'); return; }
+      const box = document.getElementById('gram-hint-box');
+      box.textContent = '💡 Gợi ý: ' + getUnit().grammar[idx.gram][3];
+      box.classList.remove('hidden');
+    }
+    function nextGrammar() { idx.gram = (idx.gram + 1) % 10; renderGrammar(); }
+    function prevGrammar() { idx.gram = (idx.gram - 1 + 10) % 10; renderGrammar(); }
+
+    // 04. SENTENCE
+    function renderSentence() {
+      const list = getUnit().sentences;
+      const item = list[idx.sent];
+      document.getElementById('sent-progress').textContent = `Câu ${idx.sent + 1} / ${list.length}`;
+      document.getElementById('sent-bar').style.width = `${((idx.sent + 1) / list.length) * 100}%`;
+      document.getElementById('sent-vi').textContent = `"${item[0]}"`;
+      document.getElementById('sent-msg').textContent = '';
+      selectedWords = [];
+      const ans = document.getElementById('sent-answer');
+      const pool = document.getElementById('sent-pool');
+      ans.innerHTML = '';
+      pool.innerHTML = '';
+      [...item[1]].sort(() => Math.random() - 0.5).forEach(w => {
+        const btn = document.createElement('button');
+        btn.className = 'px-4 py-2 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-extrabold text-white transition';
+        btn.textContent = w;
+        btn.onclick = () => {
+          if (btn.parentElement === pool) {
+            ans.appendChild(btn);
+            selectedWords.push(w);
+          } else {
+            pool.appendChild(btn);
+            const i = selectedWords.indexOf(w);
+            if (i > -1) selectedWords.splice(i, 1);
+          }
+        };
+        pool.appendChild(btn);
+      });
+    }
+    function useSentenceHint() {
+      if (state.plan === 'FREE') { alert('💡 Gợi ý từ mở đầu dành cho gói Plus hoặc Pro.'); return; }
+      const t = getUnit().sentences[idx.sent][1];
+      alert(`💡 Hai từ đầu tiên là: "${t[0]} ${t[1]}"`);
+    }
+    function checkSentence() {
+      const target = getUnit().sentences[idx.sent][1].join(' ');
+      const msg = document.getElementById('sent-msg');
+      if (selectedWords.join(' ') === target) {
+        msg.className = 'text-sm font-bold text-teal-300';
+        msg.textContent = `✨ Tuyệt vời! "${target}" (+20 XP)`;
+        speakText(target);
+        recordActivity(20);
+      } else {
+        msg.className = 'text-sm font-bold text-rose-300';
+        msg.textContent = '❌ Thứ tự chưa khớp, bạn thử sắp xếp lại nhé!';
+        loseHeart();
+      }
+    }
+    function nextSentence() { idx.sent = (idx.sent + 1) % 10; renderSentence(); }
+
+    // 05. LISTENING
+    function playListening(rate) { speakText(getUnit().listening[idx.listen][0], rate); }
+    function renderListening() {
+      const list = getUnit().listening;
+      const item = list[idx.listen];
+      document.getElementById('listen-progress').textContent = `Câu ${idx.listen + 1} / ${list.length}`;
+      document.getElementById('listen-bar').style.width = `${((idx.listen + 1) / list.length) * 100}%`;
+      document.getElementById('listen-msg').textContent = '';
+      const box = document.getElementById('listen-options');
+      box.innerHTML = '';
+      [...item[1]].sort(() => Math.random() - 0.5).forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'p-4 rounded-2xl bg-black/35 hover:bg-white/10 border border-white/10 font-bold text-xs sm:text-sm text-left text-white transition';
+        btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        btn.onclick = () => {
+          const msg = document.getElementById('listen-msg');
+          if (opt === item[0]) {
+            msg.className = 'text-sm font-bold text-teal-300';
+            msg.textContent = `🎧 Chuẩn xác! "${item[0]}" (+15 XP)`;
+            recordActivity(15);
+          } else {
+            msg.className = 'text-sm font-bold text-rose-300';
+            msg.textContent = '❌ Chưa khớp, thử bấm Đọc chậm để nghe kỹ hơn!';
+            loseHeart();
+          }
+        };
+        box.appendChild(btn);
+      });
+    }
+    function nextListening() { idx.listen = (idx.listen + 1) % 10; renderListening(); }
+
+    // 06. NHẬP VAI NHÂN VẬT THEO CHẶNG
+    function renderRoleplay() {
+      const pack = getRoleplayPack();
+      const sc = pack.scenarios[idx.rp % pack.scenarios.length];
+
+      document.getElementById('rp-progress').textContent = `Tình huống ${(idx.rp % pack.scenarios.length) + 1} / ${pack.scenarios.length}`;
+      document.getElementById('rp-scene-badge').textContent = pack.scene;
+      document.getElementById('rp-char-name').textContent = pack.character;
+      document.getElementById('rp-prompt').textContent = sc.prompt;
+      document.getElementById('rp-dialogue').textContent = sc.dialogue;
+
+      const faceEl = document.getElementById('rp-face');
+      const tagEl = document.getElementById('rp-mood-tag');
+      const boxEl = document.getElementById('rp-avatar-box');
+      faceEl.textContent = pack.neutralFace;
+      tagEl.textContent = 'Đang chờ';
+      tagEl.className = 'text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mt-1';
+      boxEl.classList.remove('anim-happy', 'anim-mad', 'border-emerald-400', 'border-rose-500');
+
+      const reaction = document.getElementById('rp-reaction-box');
+      reaction.classList.add('hidden');
+
+      const choicesEl = document.getElementById('rp-choices');
+      choicesEl.innerHTML = '';
+      sc.choices.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'p-4 rounded-2xl bg-black/35 hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-left text-white transition leading-relaxed';
+        btn.textContent = ch.text;
+        btn.onclick = () => {
+          reaction.classList.remove('hidden');
+          boxEl.classList.remove('anim-happy', 'anim-mad');
+          void boxEl.offsetWidth;
+
+          if (ch.correct) {
+            faceEl.textContent = pack.happyFace;
+            tagEl.textContent = 'Vui vẻ 😄';
+            tagEl.className = 'text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mt-1';
+            boxEl.classList.add('anim-happy', 'border-emerald-400');
+            reaction.className = 'p-4 rounded-2xl border text-sm font-bold leading-relaxed bg-emerald-500/15 border-emerald-400/40 text-emerald-200';
+            reaction.textContent = `😄 ${ch.reply}`;
+            recordActivity(20);
+          } else {
+            faceEl.textContent = pack.madFace;
+            tagEl.textContent = 'Không vui 😒';
+            tagEl.className = 'text-[10px] font-extrabold uppercase tracking-wider text-rose-300 mt-1';
+            boxEl.classList.add('anim-mad', 'border-rose-500');
+            reaction.className = 'p-4 rounded-2xl border text-sm font-bold leading-relaxed bg-rose-500/15 border-rose-500/40 text-rose-200';
+            reaction.textContent = `😒 ${ch.reply}`;
+            loseHeart();
+          }
+        };
+        choicesEl.appendChild(btn);
+      });
+    }
+    function nextRoleplay() {
+      const len = getRoleplayPack().scenarios.length;
+      idx.rp = (idx.rp + 1) % len;
+      renderRoleplay();
+    }
+    function prevRoleplay() {
+      const len = getRoleplayPack().scenarios.length;
+      idx.rp = (idx.rp - 1 + len) % len;
+      renderRoleplay();
+    }
+
+    // 07. MINI GAME
+    function startGame() {
+      clearInterval(timerInterval);
+      let timeLeft = 90;
+      matchedCount = 0;
+      firstPick = null;
+      document.getElementById('game-timer').textContent = timeLeft;
+      document.getElementById('game-matched').textContent = '0';
+      document.getElementById('game-status').textContent = '';
+      const cards = [];
+      getUnit().vocab.forEach((v, i) => {
+        cards.push({ id: i, text: v[0], lang: 'en' });
+        cards.push({ id: i, text: v[2], lang: 'vi' });
+      });
+      cards.sort(() => Math.random() - 0.5);
+      const board = document.getElementById('game-board');
+      board.innerHTML = '';
+      cards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'glass-box card-lift p-3.5 rounded-2xl font-bold text-xs sm:text-sm text-white min-h-[60px]';
+        btn.textContent = c.text;
+        btn.dataset.id = c.id;
+        btn.dataset.lang = c.lang;
+        btn.onclick = () => {
+          if (btn.disabled || btn === firstPick) return;
+          if (c.lang === 'en') speakText(c.text);
+          btn.classList.add('border-amber-400', 'bg-amber-400/20');
+          if (!firstPick) {
+            firstPick = btn;
+          } else {
+            if (firstPick.dataset.id === btn.dataset.id && firstPick.dataset.lang !== btn.dataset.lang) {
+              firstPick.disabled = true;
+              btn.disabled = true;
+              firstPick.className = 'p-3.5 rounded-2xl font-bold text-xs sm:text-sm bg-teal-500/20 text-teal-200 border border-teal-400/40 opacity-55 min-h-[60px]';
+              btn.className = 'p-3.5 rounded-2xl font-bold text-xs sm:text-sm bg-teal-500/20 text-teal-200 border border-teal-400/40 opacity-55 min-h-[60px]';
+              matchedCount++;
+              document.getElementById('game-matched').textContent = matchedCount;
+              playTone('good');
+              firstPick = null;
+              if (matchedCount === 10) {
+                clearInterval(timerInterval);
+                document.getElementById('game-status').textContent = '🏆 Xuất sắc! Ghép xong 10 cặp từ (+50 XP)!';
+                recordActivity(50);
+              }
+            } else {
+              const prev = firstPick;
+              firstPick = null;
+              playTone('bad');
+              setTimeout(() => {
+                prev.classList.remove('border-amber-400', 'bg-amber-400/20');
+                btn.classList.remove('border-amber-400', 'bg-amber-400/20');
+              }, 300);
+            }
+          }
+        };
+        board.appendChild(btn);
+      });
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById('game-timer').textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          document.getElementById('game-status').textContent = '⏰ Hết giờ! Bấm "Chơi mới" để thử lại nhé.';
+        }
+      }, 1000);
+    }
+
+    // 08. SPEAKING AI
+    function renderSpeaking() {
+      const isPro = state.plan === 'PRO';
+      document.getElementById('speaking-lock-banner').classList.toggle('hidden', isPro);
+      document.getElementById('speaking-content').classList.toggle('hidden', !isPro);
+      const item = getUnit().sentences[idx.speak];
+      document.getElementById('speak-progress').textContent = `Mẫu ${idx.speak + 1} / 10`;
+      document.getElementById('speak-target').textContent = item[1].join(' ');
+      document.getElementById('speak-vi').textContent = `Nghĩa: ${item[0]}`;
+      document.getElementById('speak-result').textContent = '';
+    }
+    function startSpeechCheck() {
+      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const res = document.getElementById('speak-result');
+      if (!Rec) { res.textContent = '✅ Đã ghi nhận luyện nói (+25 XP)'; recordActivity(25); return; }
+      const r = new Rec();
+      r.lang = 'en-US';
+      res.textContent = '🎙️ Đang nghe giọng bạn...';
+      r.onresult = (e) => { res.textContent = `✅ AI nghe được: "${e.results[0][0].transcript}" (+25 XP)`; recordActivity(25); };
+      r.onerror = () => { res.textContent = '⚠️ Hãy cấp quyền Micro trên trình duyệt để AI nghe giọng bạn.'; };
+      r.start();
+    }
+    function nextSpeaking() { idx.speak = (idx.speak + 1) % 10; renderSpeaking(); }
+
+    // 09. LEADERBOARD
+    function renderLeaderboard() {
+      const tag = state.plan === 'PRO' ? ' 👑 PRO' : (state.plan === 'PLUS' ? ' ⭐ PLUS' : '');
+      const users = [
+        { name: 'Minh Anh', xp: 680, rank: 'Diamond' },
+        { name: `Bạn (Hải Yến)${tag}`, xp: state.xp, rank: 'Rising Star', isMe: true },
+        { name: 'Tuấn Kiệt', xp: 340, rank: 'Platinum' },
+        { name: 'Lan Chi', xp: 195, rank: 'Gold' }
+      ].sort((a, b) => b.xp - a.xp);
+      document.getElementById('leaderboard-list').innerHTML = users.map((u, i) => `
+        <div class="flex items-center justify-between p-4 sm:px-6 ${u.isMe ? 'bg-amber-400/10' : ''}">
+          <div class="flex items-center gap-4">
+            <span class="font-editorial font-extrabold text-base w-6 text-amber-300">#${i + 1}</span>
+            <div>
+              <p class="font-bold text-sm ${u.isMe ? 'text-amber-300' : 'text-white'}">${u.name}</p>
+              <p class="text-[11px] text-slate-400">${u.rank}</p>
+            </div>
+          </div>
+          <span class="font-extrabold text-sm text-teal-300">${u.xp} XP</span>
+        </div>
+      `).join('');
+    }
+
+    // 11. PHÒNG HỌC NHÓM BẠN (VOICE + CHAT)
+    async function toggleVoiceMic() {
+      const btn = document.getElementById('voice-mic-btn');
+      const dot = document.getElementById('voice-status-dot');
+      const txt = document.getElementById('voice-status-text');
+
+      if (!micActive) {
+        try {
+          audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const source = audioCtx.createMediaStreamSource(audioStream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          source.connect(analyser);
+
+          micActive = true;
+          btn.textContent = '🔴 Tắt Mic';
+          btn.className = 'px-4 py-2.5 rounded-xl bg-rose-500 text-white text-xs font-extrabold';
+          dot.className = 'w-3.5 h-3.5 rounded-full bg-emerald-400 voice-ring';
+          txt.textContent = 'Mic đang BẬT — Mọi người trong phòng đang nghe sóng giọng của bạn';
+          updateHeader();
+          renderSquad();
+
+          const dataArr = new Uint8Array(analyser.frequencyBinCount);
+          const loop = () => {
+            if (!micActive) return;
+            analyser.getByteFrequencyData(dataArr);
+            const avg = dataArr.reduce((a, b) => a + b, 0) / dataArr.length;
+            const pct = Math.min(100, Math.max(5, Math.round(avg * 1.8)));
+            document.getElementById('mic-level-bar').style.width = pct + '%';
+            document.getElementById('mic-level-label').textContent = pct + '%';
+            micAnimId = requestAnimationFrame(loop);
+          };
+          loop();
+        } catch (err) {
+          alert('Trình duyệt chưa được cấp quyền Micro. Hãy bấm Cho phép (Allow) Micro để dùng Voice Room nhé!');
+        }
+      } else {
+        micActive = false;
+        if (micAnimId) cancelAnimationFrame(micAnimId);
+        if (audioStream) audioStream.getTracks().forEach(t => t.stop());
+        if (audioCtx) audioCtx.close();
+        btn.textContent = '🎙️ Bật Mic Nói';
+        btn.className = 'btn-teal px-4 py-2.5 rounded-xl text-xs font-extrabold';
+        dot.className = 'w-3.5 h-3.5 rounded-full bg-slate-500';
+        txt.textContent = 'Mic đang tắt — Bấm bật Mic để nói chuyện & đo sóng giọng trực tiếp';
+        document.getElementById('mic-level-bar').style.width = '4%';
+        document.getElementById('mic-level-label').textContent = '0%';
+        updateHeader();
+        renderSquad();
+      }
+    }
+
+    function toggleSpeakerMute() {
+      speakerOn = !speakerOn;
+      document.getElementById('voice-speaker-btn').textContent = speakerOn ? '🔊 Loa: Bật' : '🔇 Loa: Tắt';
+    }
+
+    function renderSquad() {
+      document.getElementById('squad-room-code').textContent = state.roomCode;
+      document.getElementById('squad-count').textContent = state.members.length;
+      const totalXP = state.members.reduce((sum, m) => sum + Number(m.xp || 0), 0);
+      document.getElementById('squad-total-xp').textContent = totalXP;
+
+      document.getElementById('voice-seats-grid').innerHTML = state.members.map(m => `
+        <div class="p-3.5 rounded-2xl bg-black/35 border ${m.speaking ? 'border-emerald-400/70 shadow-lg shadow-emerald-500/10' : 'border-white/10'} text-center space-y-1.5">
+          <div class="w-11 h-11 mx-auto rounded-full bg-white/10 flex items-center justify-center text-xl relative">
+            ${m.avatar || '🌟'}
+            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full ${m.speaking ? 'bg-emerald-400 voice-ring' : 'bg-slate-600'} border-2 border-[#161326]"></span>
+          </div>
+          <p class="text-xs font-bold text-white truncate">${m.name}</p>
+          <p class="text-[10px] font-bold ${m.speaking ? 'text-emerald-300' : 'text-slate-400'}">${m.speaking ? '🎙️ Đang nói' : '🔇 Tắt mic'}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('squad-members-list').innerHTML = state.members.map(m => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-black/30 border border-white/10">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-base">${m.avatar || '🌟'}</span>
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-white">${m.name}</p>
+              <p class="text-[11px] text-teal-300">● ${m.status}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold text-amber-300">${m.xp} XP</span>
+            <button onclick="cheerMember(${m.id})" class="px-2.5 py-1.5 rounded-xl bg-violet-500/20 hover:bg-violet-500/35 text-violet-200 border border-violet-400/30 text-[11px] font-bold">👏 Cổ vũ</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('squad-chat-box').innerHTML = state.messages.map(msg => `
+        <div class="p-2.5 rounded-2xl bg-white/5 border border-white/10">
+          <span class="font-extrabold text-amber-300">${msg.sender}:</span>
+          <span class="text-slate-200 ml-1">${msg.text}</span>
+        </div>
+      `).join('');
+    }
+
+    function copyRoomCode() {
+      navigator.clipboard.writeText(state.roomCode);
+      alert('Đã sao chép mã phòng nhóm: ' + state.roomCode);
+    }
+    function changeRoomCode() {
+      const code = prompt('Nhập mã phòng học nhóm mới:', state.roomCode);
+      if (code && code.trim()) {
+        state.roomCode = code.trim().toUpperCase();
+        saveState();
+        renderSquad();
+      }
+    }
+    function addSquadMember() {
+      const inp = document.getElementById('new-member-name');
+      const name = inp.value.trim();
+      if (!name) return;
+      const avatars = ['🦄', '🐯', '🐨', '🦋', '🚀'];
+      state.members.push({
+        id: Date.now(), name, status: 'Vừa vào phòng Voice & Chat', xp: 150,
+        avatar: avatars[state.members.length % avatars.length], speaking: false
+      });
+      inp.value = '';
+      saveState();
+      renderSquad();
+    }
+    function cheerMember(id) {
+      const m = state.members.find(x => x.id === id);
+      if (m) m.xp += 10;
+      recordActivity(10);
+      renderSquad();
+    }
+    function quickChat(text) {
+      state.messages.push({ sender: 'Bạn', text });
+      saveState();
+      renderSquad();
+    }
+    function sendSquadMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById('squad-chat-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      state.messages.push({ sender: 'Bạn', text: txt });
+      inp.value = '';
+      saveState();
+      renderSquad();
+    }
+
+    function updatePomoDisplay() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+      const s = String(pomoSeconds % 60).padStart(2, '0');
+      document.getElementById('pomo-display').textContent = `${m}:${s}`;
+    }
+    function togglePomodoro() {
+      const btn = document.getElementById('pomo-btn');
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        btn.textContent = '▶ Tiếp tục';
+      } else {
+        btn.textContent = '⏸ Tạm dừng';
+        pomoInterval = setInterval(() => {
+          pomoSeconds--;
+          updatePomoDisplay();
+          if (pomoSeconds <= 0) {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            pomoSeconds = 25 * 60;
+            updatePomoDisplay();
+            btn.textContent = '▶ Bắt đầu';
+            recordActivity(30);
+            alert('🎉 Cả nhóm đã hoàn thành 25 phút học tập trung (+30 XP)!');
+          }
+        }, 1000);
+      }
+    }
+    function resetPomodoro() {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoSeconds = 25 * 60;
+      updatePomoDisplay();
+      document.getElementById('pomo-btn').textContent = '▶ Bắt đầu';
+    }
+
+    // VIETQR MODAL
+    function openQRModal(plan, amount) {
+      pendingPlan = plan;
+      const memo = `LUMIERE ${plan}`;
+      const qrUrl = `https://img.vietqr.io/image/${BANK_INFO.bankId}-${BANK_INFO.accountNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(BANK_INFO.accountName)}`;
+      document.getElementById('qr-title').textContent = `Thanh toán Gói ${plan}`;
+      document.getElementById('vietqr-img').src = qrUrl;
+      document.getElementById('qr-amount').textContent = amount.toLocaleString('vi-VN') + 'đ';
+      document.getElementById('qr-memo').textContent = memo;
+      const m = document.getElementById('qr-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeQRModal() {
+      const m = document.getElementById('qr-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt);
+      alert('Đã sao chép: ' + txt);
+    }
+    function confirmPayment() {
+      state.plan = pendingPlan;
+      saveState();
+      closeQRModal();
+      renderPath();
+      renderRoleplay();
+      renderSpeaking();
+      alert(`🎉 Đã kích hoạt gói ${pendingPlan}! Toàn bộ 5 chặng và đặc quyền đã được mở khóa.`);
+    }
+
+    updateHeader();
+    renderPath();
+    renderCard();
+    renderGrammar();
+    renderSentence();
+    renderListening();
+    renderRoleplay();
+    renderSquad();
+  </script>
+</body>
+</html>
